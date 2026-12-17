@@ -1,0 +1,66 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: [
+    "./index.html",
+    "./src/**/*.{js,ts,jsx,tsx}",
+  ],
+  theme: {
+    extend: {
+      screens: {
+        'sn-xs': '576px',
+        'sn-sm': '640px',
+        'sn-md': '768px',
+        'sn-laptop': '992px',
+        'sn-desktop': '1152px',
+        'sn-wide': '1440px',
+      },
+      colors: {
+        sn: {
+          primary: 'var(--sn-primary)',
+          'ink-deep': 'var(--sn-ink-deep)',
+          'on-primary': 'var(--sn-on-primary)',
+          'accent-lime': 'var(--sn-accent-lime)',
+          'accent-pink': 'var(--sn-accent-pink)',
+          'accent-violet': 'var(--sn-accent-violet)',
+          'accent-violet-deep': 'var(--sn-accent-violet-deep)',
+          'accent-violet-mid': 'var(--sn-accent-violet-mid)',
+          'accent-violet-soft': 'var(--sn-accent-violet-soft)',
+          'canvas-dark': 'var(--sn-surface-canvas-dark)',
+          'canvas-light': 'var(--sn-surface-canvas-light)',
+          'card-light': 'var(--sn-surface-card-light)',
+          night: 'var(--sn-surface-night)',
+          'press-light': 'var(--sn-surface-press-light)',
+          'press-stronger': 'var(--sn-surface-press-stronger)',
+          'hairline-violet': 'var(--sn-hairline-violet)',
+          'hairline-cool': 'var(--sn-hairline-cool)',
+          'hairline-cloud': 'var(--sn-hairline-cloud)',
+          ink: 'var(--sn-ink)',
+          'ink-press': 'var(--sn-ink-press)',
+          'dark-muted': 'var(--sn-on-dark-muted)',
+          'dark-faint': 'var(--sn-on-dark-faint)',
+        },
+      },
+      fontFamily: {
+        display: ['"Space Grotesk"', 'Rubik', 'system-ui', 'sans-serif'],
+        sans: ['Rubik', '-apple-system', 'system-ui', '"Segoe UI"', 'Helvetica', 'Arial', 'sans-serif'],
+        mono: ['Monaco', 'Menlo', '"Ubuntu Mono"', 'monospace'],
+      },
+      borderRadius: {
+        'sn-xs': '4px',
+        'sn-sm': '6px',
+        'sn-md': '8px',
+        'sn-lg': '10px',
+        'sn-xl': '12px',
+        'sn-xxl': '18px',
+      },
+      boxShadow: {
+        'sn-1': '0 2px 8px 0 rgba(0, 0, 0, 0.08)',
+        'sn-2': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1)',
+        'sn-3': '0 0 8px 6px rgb(36, 22, 59)',
+        'sn-4': '0 0.5rem 1.5rem rgba(0, 0, 0, 0.18)',
+        'sn-focus': 'inset 0 2px 10px rgba(0, 0, 0, 0.15), 0 0 0 3px #9dc1f5',
+      },
+    },
+  },
+  plugins: [],
+};
