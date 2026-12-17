@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate, useLocation } from 'react-router-dom';
 import {
   Search,
@@ -29,6 +29,30 @@ export default function Topbar({ onOpenMobileNav }) {
 
   const [searchQuery, setSearchQuery] = useState('');
   const [showNotifications, setShowNotifications] = useState(false);
+  const popoverRef = useRef(null);
+
+  useEffect(() => {
+    if (!showNotifications) return;
+
+    const handleClickOutside = (e) => {
+      if (popoverRef.current && !popoverRef.current.contains(e.target)) {
+        setShowNotifications(false);
+      }
+    };
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setShowNotifications(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleClickOutside);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [showNotifications]);
 
   const getPageTitle = () => {
     const path = location.pathname;
@@ -57,7 +81,7 @@ export default function Topbar({ onOpenMobileNav }) {
 
   return (
     <header className="min-h-[64px] bg-sn-canvas-light border-b border-sn-hairline-cloud px-4 sn-md:px-6 py-4 flex items-center justify-between sticky top-0 z-20 shrink-0 gap-3 text-sn-ink-deep">
-      {/* Left: Mobile Nav Trigger (<768px) + Title */}
+      {/* Left: Mobile Nav Trigger (<768px) + Title (Rubik heading-sm) */}
       <div className="flex items-center gap-3 min-w-0">
         <button
           onClick={onOpenMobileNav}
@@ -67,11 +91,11 @@ export default function Topbar({ onOpenMobileNav }) {
           <Menu className="w-5 h-5" />
         </button>
 
-        <h1 className="font-display text-lg sn-md:text-[20px] font-semibold text-sn-ink-deep tracking-tight truncate">
+        <h1 className="font-sans text-lg sn-md:text-[20px] leading-[1.25] font-semibold text-sn-ink-deep truncate">
           {getPageTitle()}
         </h1>
 
-        <span className="hidden lg:inline-flex pill-soft-lavender-sn font-mono text-[11px] shrink-0">
+        <span className="hidden sn-laptop:inline-flex pill-soft-lavender-sn pill-nav-sn font-mono text-[11px] shrink-0">
           24H HORIZON
         </span>
       </div>
@@ -79,12 +103,12 @@ export default function Topbar({ onOpenMobileNav }) {
       {/* Right Controls */}
       <div className="flex items-center gap-2.5 sn-md:gap-3 shrink-0">
         {/* select-violet Timestamp Dropdown */}
-        <div className="select-sn-violet flex items-center gap-2 py-1.5 px-3 min-h-[40px]">
-          <Clock className="w-4 h-4 text-sn-on-primary shrink-0 hidden sm:block" />
+        <div className="select-sn-violet flex items-center gap-2 py-1.5 px-3 min-h-[44px] sn-md:min-h-[40px]">
+          <Clock className="w-4 h-4 text-sn-on-primary shrink-0 hidden sn-sm:block" />
           <select
             value={selectedTime}
             onChange={(e) => setSelectedTime(e.target.value)}
-            className="bg-transparent text-sn-on-primary text-xs font-mono font-medium focus:outline-none cursor-pointer pr-1 max-w-[145px] sm:max-w-none"
+            className="bg-transparent text-sn-on-primary text-xs font-mono font-medium focus:outline-none cursor-pointer pr-1 max-w-[140px] sn-sm:max-w-none"
             aria-label="Select Historical Telemetry Timestamp"
           >
             {demoTimes.map((t) => (
@@ -96,7 +120,7 @@ export default function Topbar({ onOpenMobileNav }) {
           <button
             onClick={refreshPredictions}
             disabled={loadingPredictions}
-            className="p-1 text-sn-on-primary hover:bg-sn-dark-faint rounded-sn-xs transition disabled:opacity-50"
+            className="p-1.5 text-sn-on-primary hover:bg-sn-dark-faint rounded-sn-xs transition disabled:opacity-50"
             title="Refresh prediction data"
             aria-label="Refresh prediction data"
           >
@@ -105,15 +129,15 @@ export default function Topbar({ onOpenMobileNav }) {
         </div>
 
         {/* Light Surface text-input Quick Jump */}
-        <form onSubmit={handleSearchSubmit} className="relative hidden lg:block">
-          <Search className="w-4 h-4 text-sn-violet-mid absolute left-3 top-3 pointer-events-none" />
+        <form onSubmit={handleSearchSubmit} className="relative hidden sn-laptop:block">
+          <Search className="w-4 h-4 text-sn-accent-violet-mid absolute left-3 top-3 pointer-events-none" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Jump to M#1–100..."
             aria-label="Jump to machine ID"
-            className="input-sn w-44 xl:w-52 pl-9 pr-3 text-xs"
+            className="input-sn w-44 sn-desktop:w-52 pl-9 pr-3 text-xs"
           />
         </form>
 
@@ -121,10 +145,10 @@ export default function Topbar({ onOpenMobileNav }) {
         <div
           className={
             apiStatus === 'online'
-              ? 'pill-soft-lavender-sn font-mono'
+              ? 'pill-soft-lavender-sn pill-nav-sn font-mono'
               : apiStatus === 'degraded'
-              ? 'pill-neutral-dark-sn font-mono'
-              : 'pill-alert-pink-sn font-mono'
+              ? 'pill-neutral-dark-sn pill-nav-sn font-mono'
+              : 'pill-alert-pink-sn pill-nav-sn font-mono'
           }
           title={`Backend status: ${apiStatus}`}
         >
@@ -139,12 +163,13 @@ export default function Topbar({ onOpenMobileNav }) {
         </div>
 
         {/* Alerts Trigger & Popover */}
-        <div className="relative">
+        <div className="relative" ref={popoverRef}>
           <button
             onClick={() => setShowNotifications(!showNotifications)}
-            className="relative p-2 rounded-sn-md bg-sn-card-light hover:bg-sn-violet-soft border border-sn-hairline-cool text-sn-ink-deep min-w-[40px] min-h-[40px] flex items-center justify-center transition"
+            className="relative p-2 rounded-sn-md bg-sn-card-light hover:bg-sn-accent-violet-soft border border-sn-hairline-cool text-sn-ink-deep min-w-[44px] min-h-[44px] sn-md:min-w-[40px] sn-md:min-h-[40px] flex items-center justify-center transition"
             title="Active Failure Risk Alerts"
             aria-label={`Active alerts (${activeAlerts.length})`}
+            aria-expanded={showNotifications}
           >
             <Bell className="w-4 h-4" />
             {activeAlerts.length > 0 && (
@@ -155,7 +180,7 @@ export default function Topbar({ onOpenMobileNav }) {
           </button>
 
           {showNotifications && (
-            <div className="absolute right-0 mt-2 w-80 sm:w-96 bg-sn-card-light border border-sn-hairline-cloud rounded-sn-xl p-4 z-50 shadow-sn-2 text-sn-ink-deep">
+            <div className="absolute right-0 mt-2 w-80 sn-sm:w-96 bg-sn-card-light border border-sn-hairline-cloud rounded-sn-xl p-4 z-50 shadow-sn-2 text-sn-ink-deep">
               <div className="flex items-center justify-between pb-3 border-b border-sn-hairline-cloud">
                 <div className="flex items-center gap-2">
                   <span className="sn-micro-cap text-sn-ink-deep">High Risk Machine Alerts</span>
@@ -163,7 +188,8 @@ export default function Topbar({ onOpenMobileNav }) {
                 </div>
                 <button
                   onClick={() => setShowNotifications(false)}
-                  className="text-xs text-sn-ink-deep/60 hover:text-sn-ink-deep px-1.5 py-0.5"
+                  className="text-xs text-sn-ink-deep/60 hover:text-sn-ink-deep px-2 py-1 rounded-sn-xs"
+                  aria-label="Close alerts popover"
                 >
                   ✕
                 </button>
@@ -182,7 +208,7 @@ export default function Topbar({ onOpenMobileNav }) {
                         setShowNotifications(false);
                         navigate(`/machines/${machine.machineID}`);
                       }}
-                      className="p-2.5 rounded-sn-md bg-sn-violet-soft hover:bg-sn-hairline-cloud border border-sn-accent-violet/40 cursor-pointer transition flex items-center justify-between"
+                      className="p-2.5 rounded-sn-md bg-sn-accent-violet-soft hover:bg-sn-hairline-cloud border border-sn-accent-violet/40 cursor-pointer transition flex items-center justify-between"
                     >
                       <div>
                         <div className="text-xs font-semibold text-sn-ink-deep">
@@ -216,15 +242,15 @@ export default function Topbar({ onOpenMobileNav }) {
         </div>
 
         {/* Station Pill */}
-        <div className="hidden sm:flex items-center gap-2 pl-2 border-l border-sn-hairline-cloud">
+        <div className="hidden sn-sm:flex items-center gap-2 pl-2 border-l border-sn-hairline-cloud">
           <div className="w-8 h-8 rounded-full bg-sn-canvas-dark border border-sn-accent-violet flex items-center justify-center text-sn-on-primary">
             <UserCheck className="w-4 h-4" />
           </div>
-          <div className="hidden xl:block text-left">
+          <div className="hidden sn-desktop:block text-left">
             <span className="text-xs font-semibold text-sn-ink-deep block leading-tight">
               Operator Console
             </span>
-            <span className="text-[10px] font-mono text-sn-violet-mid block leading-tight">
+            <span className="text-[10px] font-mono text-sn-accent-violet-mid block leading-tight">
               Reliability Station
             </span>
           </div>

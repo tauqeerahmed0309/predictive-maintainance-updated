@@ -16,24 +16,24 @@ export default function AlertsPanel() {
   const threshold = predictionsData?.threshold ? (predictionsData.threshold * 100).toFixed(1) : '33.3';
 
   return (
-    <div className="card-pricing-sn p-6 flex flex-col justify-between">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-sn-hairline-cloud mb-4">
+    <div className="card-pricing-sn flex flex-col justify-between">
+      <div className="flex flex-col sn-sm:flex-row sn-sm:items-center justify-between gap-2 pb-4 border-b border-sn-hairline-cloud mb-4">
         <div className="flex items-center gap-2">
           <AlertTriangle className="w-4 h-4 text-sn-accent-pink" />
           <h2 className="sn-heading-sm text-sn-ink-deep">
             Active Failure Alerts (&gt;={threshold}%)
           </h2>
         </div>
-        <span className={activeAlerts.length > 0 ? 'pill-alert-pink-sn sn-micro-cap' : 'pill-soft-lavender-sn sn-micro-cap'}>
+        <span className={activeAlerts.length > 0 ? 'pill-alert-pink-sn pill-nav-sn sn-micro-cap self-start sn-sm:self-auto' : 'pill-soft-lavender-sn pill-nav-sn sn-micro-cap self-start sn-sm:self-auto'}>
           {activeAlerts.length} Units Flagged
         </span>
       </div>
 
       <div className="space-y-3 max-h-80 overflow-y-auto pr-1">
         {activeAlerts.length === 0 ? (
-          <div className="py-8 px-4 rounded-sn-lg bg-sn-violet-soft border border-sn-accent-violet/40 flex flex-col items-center justify-center text-center">
+          <div className="py-8 px-4 rounded-sn-lg bg-sn-accent-violet-soft border border-sn-accent-violet/40 flex flex-col items-center justify-center text-center">
             <CheckCircle className="w-10 h-10 text-sn-accent-violet mb-2" />
-            <h3 className="text-base font-semibold text-sn-ink-deep">
+            <h3 className="sn-heading-sm text-sn-ink-deep">
               Fleet Operational Stability Normal
             </h3>
             <p className="text-xs text-sn-ink-deep/80 max-w-md mt-1 font-mono">
@@ -48,7 +48,7 @@ export default function AlertsPanel() {
               <div
                 key={machine.machineID}
                 onClick={() => navigate(`/machines/${machine.machineID}`)}
-                className="p-3.5 rounded-sn-lg bg-sn-violet-soft border border-sn-accent-violet/50 hover:border-sn-accent-pink transition cursor-pointer flex items-center justify-between gap-3 group"
+                className="p-3.5 rounded-sn-lg bg-sn-accent-violet-soft border border-sn-accent-violet/40 hover:border-sn-accent-violet transition cursor-pointer flex items-center justify-between gap-3 group"
               >
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-sn-md bg-sn-night text-sn-on-primary flex items-center justify-center shrink-0">
@@ -85,7 +85,7 @@ export default function AlertsPanel() {
                 </div>
 
                 <div className="flex items-center gap-3 shrink-0">
-                  <div className="text-right hidden sm:block">
+                  <div className="text-right hidden sn-sm:block">
                     <div className="text-[11px] text-sn-ink-deep/75 font-mono flex items-center justify-end gap-1">
                       <Clock className="w-3 h-3" />
                       <span>Next 24h Window</span>
@@ -106,7 +106,7 @@ export default function AlertsPanel() {
         <span className="text-sn-ink-deep/75">Evaluated at: {formatTimestamp(selectedTime)}</span>
         <button
           onClick={() => navigate('/alerts')}
-          className="btn-sn-primary py-2 px-4 min-h-[38px] text-xs"
+          className="btn-sn-primary"
         >
           Open Alerts Console →
         </button>

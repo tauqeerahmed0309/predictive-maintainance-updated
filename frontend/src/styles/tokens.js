@@ -34,5 +34,32 @@ export const SN_TOKENS = {
     fontSans: 'Rubik, -apple-system, system-ui, "Segoe UI", Helvetica, Arial, sans-serif',
     fontMono: 'Monaco, Menlo, "Ubuntu Mono", monospace',
   },
+  rounded: {
+    xs: '4px',
+    sm: '6px',
+    md: '8px',
+    lg: '10px',
+    xl: '12px',
+    xxl: '18px',
+    full: '9999px',
+  },
+  spacing: {
+    xxs: '2px',
+    xs: '4px',
+    sm: '8px',
+    md: '12px',
+    lg: '16px',
+    xl: '24px',
+    xxl: '32px',
+    section: '96px',
+  },
+  breakpoints: {
+    xs: 576,
+    sm: 640,
+    md: 768,
+    laptop: 992,
+    desktop: 1152,
+    wide: 1440,
+  },
 };
 

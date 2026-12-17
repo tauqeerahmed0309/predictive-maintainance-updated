@@ -95,7 +95,7 @@ export function getRiskBadgeClasses(riskLevel, isAlert = false, isDark = false) 
   if (medium) {
     return {
       statusLabel: 'Medium',
-      pillClass: isDark ? 'btn-sn-violet-token text-[11px] py-1 px-2 min-h-0' : 'pill-soft-lavender-sn',
+      pillClass: isDark ? 'pill-neutral-dark-sn border border-sn-accent-violet' : 'pill-soft-lavender-sn',
       textClass: isDark ? 'text-sn-on-primary' : 'text-sn-accent-violet-deep',
       barColor: C.accentVioletDeep,
     };

@@ -109,14 +109,14 @@ export default function MachineDetails() {
 
   if (isInvalidId || (error && !machineData && !loadingMachine)) {
     return (
-      <div className="card-pricing-sn border-sn-accent-pink p-8 text-center space-y-4 max-w-lg mx-auto my-12">
-        <div className="w-12 h-12 rounded-full bg-sn-violet-soft border border-sn-accent-pink text-sn-ink-deep flex items-center justify-center mx-auto">
+      <div className="card-pricing-sn text-center space-y-4 max-w-lg mx-auto my-12">
+        <div className="w-12 h-12 rounded-full bg-sn-accent-violet-soft border border-sn-accent-violet text-sn-ink-deep flex items-center justify-center mx-auto">
           <AlertOctagon className="w-6 h-6 text-sn-accent-pink" />
         </div>
-        <h2 className="font-display text-xl font-bold text-sn-ink-deep">
+        <h2 className="sn-heading-sm text-sn-ink-deep">
           Machine Registry Diagnostic Error
         </h2>
-        <p className="text-xs text-sn-violet-mid font-mono">
+        <p className="text-xs text-sn-accent-violet-mid font-mono">
           {error || `Invalid Machine ID: ${machineId}. Please specify an ID between 1 and 100.`}
         </p>
         <button
@@ -136,29 +136,30 @@ export default function MachineDetails() {
   return (
     <div className="space-y-6">
       {/* Dark Starfield Hero */}
-      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 flex flex-col sn-md:flex-row sn-md:items-center justify-between gap-4 text-sn-on-primary">
+      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 sn-md:p-8 flex flex-col sn-md:flex-row sn-md:items-center justify-between gap-4 text-sn-on-primary">
         <div className="flex items-start gap-3">
           <button
             onClick={() => navigate(-1)}
             className="btn-sn-ghost-dark p-2.5 min-w-[44px] mt-1"
             title="Go back"
+            aria-label="Go back"
           >
             <ArrowLeft className="w-4 h-4" />
           </button>
           <div className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
               <span className="sn-eyebrow text-sn-dark-muted">ASSET TELEMETRY REPORT</span>
-              <span className={`${darkBadges.pillClass} sn-micro-cap`}>
+              <span className={`${darkBadges.pillClass} pill-nav-sn sn-micro-cap`}>
                 {machineData?.risk_level || 'Evaluating'}
               </span>
               {machineData?.alert && (
-                <span className="pill-alert-pink-sn sn-micro-cap">
+                <span className="pill-alert-pink-sn pill-nav-sn sn-micro-cap">
                   CRITICAL ALERT
                 </span>
               )}
             </div>
             <h2 className="sn-display-large text-sn-on-primary">
-              Machine <span className="chip-lime-keyword font-bold">#{idNum}</span>
+              Machine <span className="chip-lime-keyword">#{idNum}</span>
             </h2>
             <p className="text-xs text-sn-dark-muted font-mono">
               Hardware: <span className="text-sn-on-primary">{machineData?.model || 'model3'}</span> • Age:{' '}
@@ -181,7 +182,7 @@ export default function MachineDetails() {
       {/* 4-Tier Overview Cards */}
       <div className="grid grid-cols-1 sn-laptop:grid-cols-2 sn-desktop:grid-cols-4 gap-4">
         <div className="card-pricing-sn p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between sn-micro-cap text-sn-violet-mid">
+          <div className="flex items-center justify-between sn-micro-cap text-sn-accent-violet-mid">
             <span>24h Calibrated Risk</span>
             <Activity className="w-4 h-4 text-sn-accent-violet" />
           </div>
@@ -199,7 +200,7 @@ export default function MachineDetails() {
               />
             </div>
           </div>
-          <div className="text-[11px] text-sn-violet-mid font-mono">
+          <div className="text-[11px] text-sn-accent-violet-mid font-mono">
             Raw Score: {machineData?.raw_risk ? machineData.raw_risk.toFixed(4) : '0.0000'}
           </div>
         </div>
@@ -214,7 +215,7 @@ export default function MachineDetails() {
             />
           </div>
           <div className="my-2">
-            <div className="font-display text-xl font-bold text-sn-on-primary">
+            <div className="sn-heading-sm text-sn-on-primary">
               {highestComp.label}
             </div>
             <div className="text-sm font-bold font-mono text-sn-on-primary mt-0.5">
@@ -227,7 +228,7 @@ export default function MachineDetails() {
         </div>
 
         <div className="card-pricing-sn p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between sn-micro-cap text-sn-violet-mid">
+          <div className="flex items-center justify-between sn-micro-cap text-sn-accent-violet-mid">
             <span>Alert Status</span>
             <AlertTriangle className={`w-4 h-4 ${machineData?.alert ? 'text-sn-accent-pink' : 'text-sn-accent-violet'}`} />
           </div>
@@ -239,7 +240,7 @@ export default function MachineDetails() {
                 <span className="pill-soft-lavender-sn">CLEAR</span>
               )}
             </div>
-            <div className="text-xs text-sn-violet-mid mt-2 font-mono">
+            <div className="text-xs text-sn-accent-violet-mid mt-2 font-mono">
               Threshold: &gt;= 33.3% calibrated
             </div>
           </div>
@@ -249,15 +250,15 @@ export default function MachineDetails() {
         </div>
 
         <div className="card-pricing-sn p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between sn-micro-cap text-sn-violet-mid">
+          <div className="flex items-center justify-between sn-micro-cap text-sn-accent-violet-mid">
             <span>Horizon Window</span>
             <Clock className="w-4 h-4 text-sn-accent-violet" />
           </div>
           <div className="my-2">
-            <div className="font-display text-xl font-bold text-sn-ink-deep">
+            <div className="sn-heading-sm text-sn-ink-deep">
               Next 24 Hours
             </div>
-            <div className="text-xs text-sn-violet-mid mt-0.5 font-mono">
+            <div className="text-xs text-sn-accent-violet-mid mt-0.5 font-mono">
               Valid until T + 24h
             </div>
           </div>
@@ -268,7 +269,7 @@ export default function MachineDetails() {
       </div>
 
       {/* Component Risk Breakdown */}
-      <div className="card-pricing-sn p-6 space-y-4">
+      <div className="card-pricing-sn space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sn-hairline-cloud">
           <div className="flex items-center gap-2">
             <Layers className="w-4 h-4 text-sn-accent-violet" />
@@ -276,7 +277,7 @@ export default function MachineDetails() {
               Component-Level Failure Probabilities (Machine #{idNum})
             </h2>
           </div>
-          <span className="sn-micro-cap text-sn-violet-mid">Next 24h Window Breakdown</span>
+          <span className="sn-micro-cap text-sn-accent-violet-mid">Next 24h Window Breakdown</span>
         </div>
 
         <div className="grid grid-cols-1 sn-laptop:grid-cols-2 sn-desktop:grid-cols-4 gap-4">
@@ -327,7 +328,7 @@ export default function MachineDetails() {
                   </div>
                 </div>
 
-                <div className={`text-[11px] font-mono mt-2 ${isPeak ? 'text-sn-dark-muted' : 'text-sn-violet-mid'}`}>
+                <div className={`text-[11px] font-mono mt-2 ${isPeak ? 'text-sn-dark-muted' : 'text-sn-accent-violet-mid'}`}>
                   Raw probability: {c.prob ? c.prob.toFixed(5) : '0.00000'}
                 </div>
               </div>
@@ -337,8 +338,8 @@ export default function MachineDetails() {
       </div>
 
       {/* Historical Risk Timeline */}
-      <div className="card-pricing-sn p-6 space-y-4">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-sn-hairline-cloud">
+      <div className="card-pricing-sn space-y-4">
+        <div className="flex flex-col sn-sm:flex-row sn-sm:items-center justify-between gap-3 pb-3 border-b border-sn-hairline-cloud">
           <div>
             <div className="flex items-center gap-2">
               <TrendingUp className="w-4 h-4 text-sn-accent-violet" />
@@ -346,7 +347,7 @@ export default function MachineDetails() {
                 Historical Failure Risk Timeline
               </h2>
             </div>
-            <p className="text-xs text-sn-violet-mid font-mono mt-0.5">
+            <p className="text-xs text-sn-accent-violet-mid font-mono mt-0.5">
               Telemetry feature store progression ({chartPoints.length} points logged)
             </p>
           </div>
@@ -360,10 +361,10 @@ export default function MachineDetails() {
               <button
                 key={opt.id}
                 onClick={() => setTimelineRange(opt.id)}
-                className={`px-3 py-1.5 rounded-sn-sm transition ${
+                className={`px-3 py-1.5 min-h-[44px] sn-md:min-h-[34px] rounded-sn-sm transition uppercase tracking-[0.2px] ${
                   timelineRange === opt.id
                     ? 'bg-sn-night text-sn-on-primary font-bold'
-                    : 'text-sn-ink-deep/75 hover:bg-sn-violet-soft'
+                    : 'text-sn-ink-deep/75 hover:bg-sn-accent-violet-soft'
                 }`}
               >
                 {opt.label}
@@ -372,15 +373,15 @@ export default function MachineDetails() {
           </div>
         </div>
 
-        <div className="h-64 sm:h-72 relative">
+        <div className="h-64 sn-sm:h-72 relative">
           {loadingTimeline && (
             <div className="absolute inset-0 z-10 flex items-center justify-center bg-sn-card-light/80">
-              <span className="text-xs text-sn-violet-mid font-mono animate-pulse">Loading telemetry history...</span>
+              <span className="text-xs text-sn-accent-violet-mid font-mono animate-pulse">Loading telemetry history...</span>
             </div>
           )}
 
           {chartPoints.length === 0 && !loadingTimeline ? (
-            <div className="h-full flex items-center justify-center text-xs text-sn-violet-mid font-mono">
+            <div className="h-full flex items-center justify-center text-xs text-sn-accent-violet-mid font-mono">
               No historical points found in risk history dataset.
             </div>
           ) : (
@@ -461,7 +462,7 @@ export default function MachineDetails() {
         </div>
 
         {actualFailures.length > 0 && (
-          <div className="p-4 bg-sn-violet-soft border border-sn-accent-pink rounded-sn-lg space-y-2.5">
+          <div className="p-4 bg-sn-accent-violet-soft border border-sn-accent-violet rounded-sn-lg space-y-2.5">
             <div className="text-xs font-semibold text-sn-ink-deep flex items-center gap-2">
               <AlertTriangle className="w-4 h-4 text-sn-accent-pink" />
               <span>Verified Historical Failure Records (from failures.csv dataset):</span>
@@ -477,16 +478,16 @@ export default function MachineDetails() {
         )}
       </div>
 
-      {/* Model Output Interpretation & Locked 16px Monaco Code Block */}
-      <div className="card-pricing-sn p-6 space-y-4">
-        <div className="flex items-center gap-2 pb-3 border-b border-sn-hairline-cloud">
-          <Info className="w-4 h-4 text-sn-accent-violet" />
-          <h2 className="sn-heading-sm text-sn-ink-deep">
+      {/* Model Output Interpretation & Locked 16px Monaco Code Block (card-feature-dark) */}
+      <div className="card-feature-dark-sn space-y-4">
+        <div className="flex items-center gap-2 pb-3 border-b border-sn-hairline-violet">
+          <Info className="w-4 h-4 text-sn-accent-lime" />
+          <h2 className="sn-heading-lg text-sn-on-primary">
             Model Output Interpretation & Context
           </h2>
         </div>
 
-        <p className="sn-body-md text-sn-ink-deep/80">
+        <p className="sn-body-lg text-sn-dark-muted">
           Predictions are generated by gradient-boosted decision trees (LightGBM) trained on rolling 3h, 6h, 12h, 24h, 48h, and 168h statistics of sensor telemetry (voltage, rotation, pressure, vibration), error frequencies, and maintenance logs. Component probabilities represent statistical risk estimates over the next 24 hours.
         </p>
 

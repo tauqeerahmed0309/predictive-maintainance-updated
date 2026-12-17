@@ -47,15 +47,15 @@ export default function ComponentFailureAnalysis() {
   });
 
   return (
-    <div className="card-pricing-sn p-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-sn-hairline-cloud mb-5">
+    <div className="card-pricing-sn">
+      <div className="flex flex-col sn-sm:flex-row sn-sm:items-center justify-between gap-2 pb-4 border-b border-sn-hairline-cloud mb-5">
         <div className="flex items-center gap-2">
           <Layers className="w-4 h-4 text-sn-accent-violet" />
           <h2 className="sn-heading-sm text-sn-ink-deep">
             Component Failure Analysis (Next 24h)
           </h2>
         </div>
-        <span className="pill-soft-lavender-sn sn-micro-cap self-start sm:self-auto">
+        <span className="pill-soft-lavender-sn pill-nav-sn sn-micro-cap self-start sn-sm:self-auto">
           LightGBM Sub-Models
         </span>
       </div>
@@ -69,7 +69,7 @@ export default function ComponentFailureAnalysis() {
           return (
             <div
               key={s.key}
-              className="bg-sn-canvas-light border border-sn-hairline-cool rounded-sn-xl p-4 flex flex-col justify-between hover:bg-sn-violet-soft transition-colors"
+              className="bg-sn-canvas-light border border-sn-hairline-cool rounded-sn-xl p-4 flex flex-col justify-between hover:bg-sn-accent-violet-soft transition-colors"
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
@@ -125,7 +125,7 @@ export default function ComponentFailureAnalysis() {
                     </button>
                   </>
                 ) : (
-                  <span className="text-sn-violet-mid text-xs">No data</span>
+                  <span className="text-sn-accent-violet-mid text-xs">No data</span>
                 )}
               </div>
             </div>

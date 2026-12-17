@@ -1,5 +1,5 @@
-import React from 'react';
-import { NavLink } from 'react-router-dom';
+import React, { useState } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
 import {
   LayoutDashboard,
   Cpu,
@@ -9,6 +9,7 @@ import {
   Server,
   ChevronLeft,
   ChevronRight,
+  Search,
   X,
 } from 'lucide-react';
 import { useTimestamp } from '../../context/TimestampContext';
@@ -25,6 +26,21 @@ const NAV_ITEMS = [
 
 export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobileOpen }) {
   const { activeAlerts } = useTimestamp();
+  const navigate = useNavigate();
+  const [mobileSearch, setMobileSearch] = useState('');
+
+  const handleMobileJump = (e) => {
+    e.preventDefault();
+    const cleanId = mobileSearch.trim().replace(/^m(achine)?[-_\s]?/i, '');
+    const num = parseInt(cleanId, 10);
+    if (!isNaN(num) && num >= 1 && num <= 100) {
+      navigate(`/machines/${num}`);
+    } else {
+      navigate(`/machines?search=${encodeURIComponent(mobileSearch.trim())}`);
+    }
+    setMobileSearch('');
+    setMobileOpen(false);
+  };
 
   const navContent = (isMobile = false) => (
     <>
@@ -52,6 +68,22 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
           </button>
         )}
       </div>
+
+      {isMobile && (
+        <form onSubmit={handleMobileJump} className="px-3 pt-3">
+          <div className="relative">
+            <Search className="w-4 h-4 text-sn-accent-violet-mid absolute left-3 top-3.5 pointer-events-none" />
+            <input
+              type="text"
+              value={mobileSearch}
+              onChange={(e) => setMobileSearch(e.target.value)}
+              placeholder="Jump to M#1–100..."
+              aria-label="Jump to machine ID"
+              className="input-sn w-full pl-9 pr-3 text-sm"
+            />
+          </div>
+        </form>
+      )}
 
       <nav className="flex-1 px-3 py-4 space-y-1.5 overflow-y-auto" aria-label="Sidebar navigation">
         {(!collapsed || isMobile) && (
@@ -88,7 +120,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
                   className={
                     compact
                       ? 'absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-sn-accent-pink'
-                      : 'pill-alert-pink-sn font-mono'
+                      : 'pill-alert-pink-sn pill-nav-sn font-mono'
                   }
                 >
                   {!compact && activeAlerts.length}
@@ -113,7 +145,7 @@ export default function Sidebar({ collapsed, setCollapsed, mobileOpen, setMobile
         {!isMobile && (
           <button
             onClick={() => setCollapsed(!collapsed)}
-            className="btn-sn-ghost-dark w-full min-h-[40px] border border-sn-hairline-violet"
+            className="btn-sn-ghost-dark w-full min-h-[44px] border border-sn-hairline-violet"
             title={collapsed ? 'Expand sidebar' : 'Collapse sidebar'}
           >
             {collapsed ? (

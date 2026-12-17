@@ -114,18 +114,18 @@ export default function LiveSimulation() {
 
   return (
     <div className="space-y-6">
-      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 space-y-3 text-sn-on-primary">
+      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 sn-md:p-8 space-y-3 text-sn-on-primary">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div className="sn-eyebrow text-sn-dark-muted">
             SIMULATED LIVE TELEMETRY & HISTORICAL REPLAY
           </div>
-          <span className="pill-neutral-dark-sn border border-sn-hairline-violet sn-micro-cap">
+          <span className="pill-neutral-dark-sn pill-nav-sn border border-sn-hairline-violet sn-micro-cap">
             SIMULATED REPLAY ENVIRONMENT
           </span>
         </div>
 
         <h2 className="sn-display-large text-sn-on-primary">
-          Historical <span className="chip-lime-keyword font-bold">Replay</span>
+          Historical <span className="chip-lime-keyword">Replay</span>
         </h2>
 
         <p className="sn-body-lg text-sn-dark-muted max-w-3xl">
@@ -133,16 +133,26 @@ export default function LiveSimulation() {
         </p>
       </section>
 
-      <div className="card-pricing-sn p-6 space-y-3">
-        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sn-hairline-cloud">
-          <div className="flex items-center gap-2">
+      <div className="card-feature-dark-sn space-y-4">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sn-hairline-violet">
+          <div className="flex items-center gap-2.5">
             <Server className="w-4 h-4 text-sn-accent-violet" />
-            <h3 className="sn-heading-sm text-sn-ink-deep">WebSocket Replay Endpoint Status</h3>
+            <h3 className="sn-heading-lg text-sn-on-primary">WebSocket Replay Endpoint Status</h3>
           </div>
-          <span className={wsStatus === 'connected' ? 'pill-soft-lavender-sn sn-micro-cap' : 'pill-neutral-dark-sn sn-micro-cap'}>
+          <span
+            className={
+              wsStatus === 'connected'
+                ? 'pill-soft-lavender-sn pill-nav-sn sn-micro-cap'
+                : 'pill-neutral-dark-sn pill-nav-sn border border-sn-hairline-violet sn-micro-cap'
+            }
+          >
             {wsStatus === 'connected' ? 'STREAM CONNECTED' : 'WEBSOCKET STANDBY'}
           </span>
         </div>
+
+        <p className="sn-body-lg text-sn-dark-muted">
+          Replay stream steps sequentially through verified historical timestamps with automatic REST fallback when WebSocket streaming is inactive.
+        </p>
 
         <pre className="code-block-sn">
 {`ws_endpoint   = "${wsUrl || '/ws/telemetry (disabled)'}"   # status: ${wsStatus}
@@ -151,13 +161,13 @@ replay_mode   = "${wsStatus === 'connected' ? 'live_ws_frames' : 'verified_snaps
         </pre>
       </div>
 
-      <div className="card-pricing-sn p-6 space-y-4">
+      <div className="card-pricing-sn space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-sn-hairline-cloud">
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-sn-accent-violet" />
             <h3 className="sn-heading-sm text-sn-ink-deep">Replay Controls</h3>
           </div>
-          <div className="text-xs font-mono text-sn-violet-mid">
+          <div className="text-xs font-mono text-sn-accent-violet-mid">
             Step {currentStepIndex + 1} of {demoTimes.length} • Interval:{' '}
             <span className="text-sn-ink-deep font-bold">{playbackSpeedMs / 1000}s / step</span>
           </div>
@@ -179,7 +189,7 @@ replay_mode   = "${wsStatus === 'connected' ? 'live_ws_frames' : 'verified_snaps
 
             <button
               onClick={handleReset}
-              className="px-4 py-2.5 rounded-sn-md bg-sn-canvas-light hover:bg-sn-violet-soft border border-sn-hairline-cool text-sn-ink-deep text-xs font-bold uppercase tracking-[0.2px] min-h-[44px] inline-flex items-center gap-2 transition"
+              className="btn-sn-secondary-light"
             >
               <RotateCcw className="w-4 h-4" />
               <span>Reset</span>
@@ -187,12 +197,12 @@ replay_mode   = "${wsStatus === 'connected' ? 'live_ws_frames' : 'verified_snaps
           </div>
 
           <div className="px-4 py-2.5 rounded-sn-md bg-sn-canvas-light border border-sn-hairline-cloud font-mono text-xs flex items-center gap-2">
-            <span className="text-sn-violet-mid">Dataset Time:</span>
+            <span className="text-sn-accent-violet-mid">Dataset Time:</span>
             <span className="text-sn-ink-deep font-bold">{formatTimestamp(selectedTime)}</span>
           </div>
 
           <div className="flex items-center gap-2 text-xs font-mono">
-            <span className="text-sn-violet-mid">Speed:</span>
+            <span className="text-sn-accent-violet-mid">Speed:</span>
             <select
               value={playbackSpeedMs}
               onChange={(e) => setPlaybackSpeedMs(Number(e.target.value))}
@@ -218,7 +228,7 @@ replay_mode   = "${wsStatus === 'connected' ? 'live_ws_frames' : 'verified_snaps
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <h3 className="sn-heading-sm text-sn-ink-deep">Fleet State at Current Replay Step</h3>
-          <span className={activeAlerts.length > 0 ? 'pill-alert-pink-sn sn-micro-cap' : 'pill-soft-lavender-sn sn-micro-cap'}>
+          <span className={activeAlerts.length > 0 ? 'pill-alert-pink-sn pill-nav-sn sn-micro-cap' : 'pill-soft-lavender-sn pill-nav-sn sn-micro-cap'}>
             {activeAlerts.length} Critical Alerts
           </span>
         </div>
@@ -235,7 +245,7 @@ replay_mode   = "${wsStatus === 'connected' ? 'live_ws_frames' : 'verified_snaps
                 onClick={() => navigate(`/machines/${m.machineID}`)}
                 className={`p-4 rounded-sn-xl border transition cursor-pointer font-mono text-xs flex flex-col justify-between shadow-sn-2 ${
                   isHigh
-                    ? 'bg-sn-violet-soft border-sn-accent-pink'
+                    ? 'bg-sn-accent-violet-soft border-sn-accent-violet'
                     : 'bg-sn-card-light border-sn-hairline-cloud hover:border-sn-accent-violet'
                 }`}
               >
@@ -245,13 +255,13 @@ replay_mode   = "${wsStatus === 'connected' ? 'live_ws_frames' : 'verified_snaps
                 </div>
 
                 <div className="flex items-baseline justify-between my-1">
-                  <span className="text-[11px] text-sn-violet-mid">24h Risk:</span>
+                  <span className="text-[11px] text-sn-accent-violet-mid">24h Risk:</span>
                   <span className={`font-bold text-base ${badges.textClass}`}>
                     {formatRiskPercent(m.risk_percent)}
                   </span>
                 </div>
 
-                <div className="text-[11px] text-sn-violet-mid mt-2 pt-2 border-t border-sn-hairline-cloud flex items-center justify-between font-sans">
+                <div className="text-[11px] text-sn-accent-violet-mid mt-2 pt-2 border-t border-sn-hairline-cloud flex items-center justify-between font-sans">
                   <span>Peak: {highestComp.label}</span>
                   <span className="link-on-light-sn text-xs font-semibold">Inspect →</span>
                 </div>
@@ -260,7 +270,7 @@ replay_mode   = "${wsStatus === 'connected' ? 'live_ws_frames' : 'verified_snaps
           })}
         </div>
 
-        <div className="card-pricing-sn p-3 text-center text-xs text-sn-violet-mid font-mono">
+        <div className="card-pricing-sn p-3 text-center text-xs text-sn-accent-violet-mid font-mono">
           Showing 16 sample machines from the 100-machine fleet. Open Machine Registry for full fleet filtering.
         </div>
       </div>

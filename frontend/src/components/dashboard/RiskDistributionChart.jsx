@@ -23,8 +23,8 @@ export default function RiskDistributionChart() {
 
   const data = [
     { name: 'Low Risk', value: lowCount, color: RISK_COLORS.Low, tileClass: 'bg-sn-canvas-light border-sn-hairline-cloud text-sn-ink-deep' },
-    { name: 'Medium Risk', value: mediumCount, color: RISK_COLORS.Medium, tileClass: 'bg-sn-violet-soft border-sn-accent-violet text-sn-accent-violet-deep' },
-    { name: 'High Risk', value: highCount, color: RISK_COLORS.High, tileClass: 'bg-sn-night border-sn-accent-pink text-sn-on-primary' },
+    { name: 'Medium Risk', value: mediumCount, color: RISK_COLORS.Medium, tileClass: 'bg-sn-accent-violet-soft border-sn-accent-violet text-sn-accent-violet-deep' },
+    { name: 'High Risk', value: highCount, color: RISK_COLORS.High, tileClass: 'bg-sn-night border-sn-hairline-violet text-sn-on-primary' },
   ];
 
   const CustomTooltip = ({ active, payload }) => {
@@ -53,13 +53,13 @@ export default function RiskDistributionChart() {
   };
 
   return (
-    <div className="card-pricing-sn p-6 flex flex-col justify-between h-full">
+    <div className="card-pricing-sn flex flex-col justify-between h-full">
       <div className="flex items-center justify-between pb-3 border-b border-sn-hairline-cloud">
         <div className="flex items-center gap-2">
           <PieIcon className="w-4 h-4 text-sn-accent-violet" />
           <h2 className="sn-heading-sm text-sn-ink-deep">Risk Distribution</h2>
         </div>
-        <span className="pill-soft-lavender-sn font-mono">{total} Units</span>
+        <span className="pill-soft-lavender-sn pill-nav-sn font-mono">{total} Units</span>
       </div>
 
       <div className="h-56 relative my-3">
@@ -89,7 +89,7 @@ export default function RiskDistributionChart() {
 
         <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
           <span className="font-display text-2xl font-bold text-sn-ink-deep">{total}</span>
-          <span className="sn-micro-cap text-sn-violet-mid">Units</span>
+          <span className="sn-micro-cap text-sn-accent-violet-mid">Units</span>
         </div>
       </div>
 

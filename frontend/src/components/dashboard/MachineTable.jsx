@@ -83,8 +83,8 @@ export default function MachineTable() {
   };
 
   return (
-    <section className="card-pricing-sn p-6 space-y-4">
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-sn-hairline-cloud">
+    <section className="card-pricing-sn space-y-4">
+      <div className="flex flex-col sn-laptop:flex-row sn-laptop:items-center justify-between gap-4 pb-4 border-b border-sn-hairline-cloud">
         <div>
           <div className="sn-micro-cap text-sn-accent-violet">
             Dense Fleet Reference
@@ -99,7 +99,7 @@ export default function MachineTable() {
 
         <div className="flex flex-wrap items-center gap-2.5 text-xs">
           <div className="relative">
-            <Search className="w-4 h-4 text-sn-violet-mid absolute left-3 top-2.5 pointer-events-none" />
+            <Search className="w-4 h-4 text-sn-accent-violet-mid absolute left-3 top-3 pointer-events-none" />
             <input
               type="text"
               value={search}
@@ -108,7 +108,7 @@ export default function MachineTable() {
                 setCurrentPage(1);
               }}
               placeholder="Search ID or model..."
-              className="input-sn pl-9 pr-3 py-2 text-xs w-44 sm:w-48"
+              className="input-sn pl-9 pr-3 py-2 text-xs w-44 sn-sm:w-48"
             />
           </div>
 
@@ -118,7 +118,7 @@ export default function MachineTable() {
               setRiskFilter(e.target.value);
               setCurrentPage(1);
             }}
-            className="select-sn-violet py-2 px-3 min-h-[38px] text-xs font-mono"
+            className="select-sn-violet py-2 px-3 min-h-[44px] sn-md:min-h-[38px] text-xs font-mono"
           >
             <option value="All">All Risk Levels</option>
             <option value="Alerts">Alerts Only (≥{thresholdPct}%)</option>
@@ -164,29 +164,29 @@ export default function MachineTable() {
             <tr>
               <th
                 onClick={() => handleSort('machineID')}
-                className="py-3 px-4 cursor-pointer hover:bg-sn-violet-soft transition select-none"
+                className="py-3 px-4 cursor-pointer hover:bg-sn-accent-violet-soft transition select-none"
               >
                 <div className="flex items-center gap-1">
                   <span>Machine ID</span>
-                  <ArrowUpDown className="w-3 h-3 text-sn-violet-mid" />
+                  <ArrowUpDown className="w-3 h-3 text-sn-accent-violet-mid" />
                 </div>
               </th>
               <th
                 onClick={() => handleSort('model')}
-                className="py-3 px-4 cursor-pointer hover:bg-sn-violet-soft transition select-none"
+                className="py-3 px-4 cursor-pointer hover:bg-sn-accent-violet-soft transition select-none"
               >
                 <div className="flex items-center gap-1">
                   <span>Model / Age</span>
-                  <ArrowUpDown className="w-3 h-3 text-sn-violet-mid" />
+                  <ArrowUpDown className="w-3 h-3 text-sn-accent-violet-mid" />
                 </div>
               </th>
               <th
                 onClick={() => handleSort('risk_percent')}
-                className="py-3 px-4 cursor-pointer hover:bg-sn-violet-soft transition select-none"
+                className="py-3 px-4 cursor-pointer hover:bg-sn-accent-violet-soft transition select-none"
               >
                 <div className="flex items-center gap-1">
                   <span>24h Failure Risk</span>
-                  <ArrowUpDown className="w-3 h-3 text-sn-violet-mid" />
+                  <ArrowUpDown className="w-3 h-3 text-sn-accent-violet-mid" />
                 </div>
               </th>
               <th className="py-3 px-4">Peak Component</th>
@@ -198,7 +198,7 @@ export default function MachineTable() {
           <tbody className="divide-y divide-sn-hairline-cloud bg-sn-card-light font-mono text-xs">
             {paginatedMachines.length === 0 ? (
               <tr>
-                <td colSpan={7} className="py-10 text-center text-sn-violet-mid text-sm">
+                <td colSpan={7} className="py-10 text-center text-sn-accent-violet-mid text-sm">
                   {loadingPredictions ? 'Fetching model scores...' : 'No machines match criteria.'}
                 </td>
               </tr>
@@ -214,7 +214,7 @@ export default function MachineTable() {
                     onClick={() => navigate(`/machines/${m.machineID}`)}
                     className={`cursor-pointer transition ${
                       isHighRisk
-                        ? 'bg-sn-violet-soft hover:bg-sn-hairline-cloud border-l-4 border-l-sn-accent-pink'
+                        ? 'bg-sn-accent-violet-soft hover:bg-sn-hairline-cloud border-l-4 border-l-sn-accent-pink'
                         : 'hover:bg-sn-canvas-light border-l-4 border-l-transparent'
                     }`}
                   >
@@ -229,7 +229,7 @@ export default function MachineTable() {
 
                     <td className="py-3 px-4 text-sn-ink-deep">
                       <span className="font-semibold">{m.model || 'model3'}</span>
-                      <span className="text-sn-violet-mid text-[11px] ml-1.5">({m.age ?? '—'} yrs)</span>
+                      <span className="text-sn-accent-violet-mid text-[11px] ml-1.5">({m.age ?? '—'} yrs)</span>
                     </td>
 
                     <td className="py-3 px-4">
@@ -237,7 +237,7 @@ export default function MachineTable() {
                         <span className={`font-bold ${badges.textClass} w-12`}>
                           {formatRiskPercent(m.risk_percent)}
                         </span>
-                        <div className="w-20 sm:w-28 h-2 bg-sn-canvas-light rounded-full overflow-hidden shrink-0 border border-sn-hairline-cloud">
+                        <div className="w-20 sn-sm:w-28 h-2 bg-sn-canvas-light rounded-full overflow-hidden shrink-0 border border-sn-hairline-cloud">
                           <div
                             className="h-full rounded-full transition-all duration-300"
                             style={{
@@ -258,7 +258,7 @@ export default function MachineTable() {
                         <span className="text-sn-ink-deep font-sans font-medium text-xs">
                           {highestComp.label}
                         </span>
-                        <span className="text-sn-violet-mid font-mono text-[11px]">
+                        <span className="text-sn-accent-violet-mid font-mono text-[11px]">
                           ({highestComp.percent})
                         </span>
                       </div>
@@ -288,7 +288,7 @@ export default function MachineTable() {
                           e.stopPropagation();
                           navigate(`/machines/${m.machineID}`);
                         }}
-                        className="btn-sn-primary py-1.5 px-3 min-h-[34px] text-[11px]"
+                        className="btn-sn-primary btn-sn-compact text-xs"
                       >
                         <span>Details</span>
                         <ExternalLink className="w-3 h-3" />
@@ -312,7 +312,8 @@ export default function MachineTable() {
           <button
             onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
             disabled={currentPage === 1}
-            className="p-2 rounded-sn-sm bg-sn-card-light border border-sn-hairline-cool text-sn-ink-deep hover:bg-sn-violet-soft disabled:opacity-40 disabled:cursor-not-allowed transition min-w-[36px] min-h-[36px] flex items-center justify-center"
+            className="p-2 rounded-sn-sm bg-sn-card-light border border-sn-hairline-cool text-sn-ink-deep hover:bg-sn-accent-violet-soft disabled:bg-sn-hairline-cloud disabled:text-sn-dark-muted disabled:cursor-not-allowed transition min-w-[44px] min-h-[44px] sn-md:min-w-[36px] sn-md:min-h-[36px] flex items-center justify-center"
+            aria-label="Previous page"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -324,7 +325,8 @@ export default function MachineTable() {
           <button
             onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
             disabled={currentPage === totalPages}
-            className="p-2 rounded-sn-sm bg-sn-card-light border border-sn-hairline-cool text-sn-ink-deep hover:bg-sn-violet-soft disabled:opacity-40 disabled:cursor-not-allowed transition min-w-[36px] min-h-[36px] flex items-center justify-center"
+            className="p-2 rounded-sn-sm bg-sn-card-light border border-sn-hairline-cool text-sn-ink-deep hover:bg-sn-accent-violet-soft disabled:bg-sn-hairline-cloud disabled:text-sn-dark-muted disabled:cursor-not-allowed transition min-w-[44px] min-h-[44px] sn-md:min-w-[36px] sn-md:min-h-[36px] flex items-center justify-center"
+            aria-label="Next page"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

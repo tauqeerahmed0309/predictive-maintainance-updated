@@ -26,7 +26,7 @@ export default function MainLayout({ children }) {
         <Topbar onOpenMobileNav={() => setMobileOpen(true)} />
 
         {apiStatus === 'offline' && (
-          <div className="bg-sn-canvas-dark text-sn-on-primary border-b border-sn-accent-pink px-6 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs shrink-0">
+          <div className="bg-sn-canvas-dark text-sn-on-primary border-b border-sn-hairline-violet px-4 sn-md:px-6 py-3 flex flex-col sn-sm:flex-row sn-sm:items-center justify-between gap-2 text-xs shrink-0">
             <div className="flex items-center gap-2.5">
               <AlertCircle className="w-4 h-4 text-sn-accent-pink shrink-0" />
               <span>
@@ -41,7 +41,7 @@ export default function MainLayout({ children }) {
                 checkHealth();
                 refreshPredictions();
               }}
-              className="btn-sn-inverted py-2 px-3 min-h-[36px] self-start sm:self-auto"
+              className="btn-sn-inverted btn-sn-compact self-start sn-sm:self-auto"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Retry</span>
@@ -50,7 +50,7 @@ export default function MainLayout({ children }) {
         )}
 
         {predictionError && apiStatus !== 'offline' && (
-          <div className="bg-sn-violet-soft border-b border-sn-accent-violet px-6 py-3 flex items-center justify-between text-xs text-sn-ink-deep shrink-0">
+          <div className="bg-sn-accent-violet-soft border-b border-sn-accent-violet px-4 sn-md:px-6 py-3 flex flex-col sn-sm:flex-row sn-sm:items-center justify-between gap-2 text-xs text-sn-ink-deep shrink-0">
             <div className="flex items-center gap-2">
               <AlertCircle className="w-4 h-4 text-sn-accent-violet-deep shrink-0" />
               <span>
@@ -59,7 +59,7 @@ export default function MainLayout({ children }) {
             </div>
             <button
               onClick={refreshPredictions}
-              className="btn-sn-primary py-2 px-3 min-h-[36px]"
+              className="btn-sn-primary btn-sn-compact self-start sn-sm:self-auto"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               <span>Retry</span>

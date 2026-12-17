@@ -14,6 +14,7 @@ import {
   formatProbability,
   formatTimestamp,
 } from '../utils/riskUtils';
+import { SentryBeaconSticker } from '../components/sentry/SentryElements';
 
 export default function Alerts() {
   const navigate = useNavigate();
@@ -63,29 +64,32 @@ export default function Alerts() {
 
   return (
     <div className="space-y-6">
-      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 flex flex-col sn-md:flex-row sn-md:items-center justify-between gap-4 text-sn-on-primary">
+      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 sn-md:p-8 flex flex-col sn-md:flex-row sn-md:items-center justify-between gap-4 text-sn-on-primary relative">
         <div className="space-y-2">
           <div className="sn-eyebrow text-sn-dark-muted">
             THRESHOLD &gt;= {threshold}% CALIBRATED PROBABILITY
           </div>
           <h2 className="sn-display-large text-sn-on-primary">
-            Active <span className="chip-lime-keyword font-bold">Alerts</span>
+            Active <span className="chip-lime-keyword">Alerts</span>
           </h2>
           <p className="sn-body-lg text-sn-dark-muted max-w-2xl">
             Machines exceeding operational tolerance within the next 24-hour prediction window.
           </p>
         </div>
 
-        <div className="pill-neutral-dark-sn border border-sn-hairline-violet font-mono self-start sn-md:self-auto">
-          <Clock className="w-4 h-4 text-sn-accent-violet" />
-          <span>{formatTimestamp(selectedTime)}</span>
+        <div className="flex items-center gap-4 self-start sn-md:self-auto">
+          <div className="pill-neutral-dark-sn pill-nav-sn border border-sn-hairline-violet font-mono">
+            <Clock className="w-4 h-4 text-sn-accent-violet" />
+            <span>{formatTimestamp(selectedTime)}</span>
+          </div>
+          <SentryBeaconSticker className="sn-desktop:absolute sn-desktop:-bottom-7 sn-desktop:right-8 z-10" />
         </div>
       </section>
 
       <div className="card-pricing-sn p-4 flex flex-wrap items-center justify-between gap-3 text-xs">
         <div className="flex flex-wrap items-center gap-3 flex-1 min-w-[200px]">
           <div className="relative flex-1 min-w-[220px] max-w-sm">
-            <Search className="w-4 h-4 text-sn-violet-mid absolute left-3 top-3 pointer-events-none" />
+            <Search className="w-4 h-4 text-sn-accent-violet-mid absolute left-3 top-3 pointer-events-none" />
             <input
               type="text"
               value={search}
@@ -110,7 +114,7 @@ export default function Alerts() {
 
         <div className="flex items-center gap-2 font-mono text-xs">
           <span className="text-sn-ink-deep/75">Total Flagged:</span>
-          <span className={activeAlerts.length > 0 ? 'pill-alert-pink-sn font-bold' : 'pill-soft-lavender-sn font-bold'}>
+          <span className={activeAlerts.length > 0 ? 'pill-alert-pink-sn pill-nav-sn font-bold' : 'pill-soft-lavender-sn pill-nav-sn font-bold'}>
             {activeAlerts.length} Units
           </span>
         </div>
@@ -118,9 +122,9 @@ export default function Alerts() {
 
       <div className="space-y-4">
         {filteredAlerts.length === 0 ? (
-          <div className="card-pricing-sn bg-sn-violet-soft border-sn-accent-violet p-12 text-center space-y-3">
+          <div className="card-pricing-sn bg-sn-accent-violet-soft border-sn-accent-violet p-12 text-center space-y-3">
             <CheckCircle2 className="w-12 h-12 text-sn-accent-violet mx-auto" />
-            <h3 className="font-display text-xl font-bold text-sn-ink-deep">
+            <h3 className="sn-heading-sm text-sn-ink-deep">
               No Operational Alerts Detected
             </h3>
             <p className="text-xs text-sn-ink-deep/80 max-w-md mx-auto font-mono">
@@ -130,30 +134,55 @@ export default function Alerts() {
         ) : (
           filteredAlerts.map((machine, idx) => {
             const highestComp = getHighestRiskComponent(machine);
+            const isFeatured = idx === 0;
 
             return (
               <div
                 key={machine.machineID}
-                className="card-pricing-sn border-sn-accent-pink p-6 space-y-4"
+                className={`${
+                  isFeatured ? 'card-pricing-featured-sn' : 'card-pricing-sn'
+                } space-y-4`}
               >
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-sn-hairline-cloud">
+                <div
+                  className={`flex flex-col sn-sm:flex-row sn-sm:items-center justify-between gap-3 pb-4 border-b ${
+                    isFeatured ? 'border-sn-hairline-violet' : 'border-sn-hairline-cloud'
+                  }`}
+                >
                   <div className="flex items-center gap-3">
-                    <span className="w-10 h-10 rounded-sn-md bg-sn-night text-sn-on-primary font-mono font-bold text-sm flex items-center justify-center">
+                    <span
+                      className={`w-10 h-10 rounded-sn-md font-mono font-bold text-sm flex items-center justify-center ${
+                        isFeatured
+                          ? 'bg-sn-accent-violet-deep border border-sn-accent-violet text-sn-on-primary'
+                          : 'bg-sn-night text-sn-on-primary'
+                      }`}
+                    >
                       #{machine.machineID}
                     </span>
                     <div>
                       <div className="flex flex-wrap items-center gap-2">
-                        <span className="font-display text-lg font-bold text-sn-ink-deep">
+                        <span
+                          className={`sn-heading-sm ${
+                            isFeatured ? 'text-sn-on-primary' : 'text-sn-ink-deep'
+                          }`}
+                        >
                           Machine {machine.machineID}
                         </span>
-                        <span className="text-xs text-sn-violet-mid font-mono">
+                        <span
+                          className={`text-xs font-mono ${
+                            isFeatured ? 'text-sn-dark-muted' : 'text-sn-accent-violet-mid'
+                          }`}
+                        >
                           ({machine.model} • {machine.age} yrs)
                         </span>
                         <span className="pill-alert-pink-sn sn-micro-cap">
-                          CRITICAL ALERT
+                          {isFeatured ? 'PEAK CRITICAL' : 'CRITICAL ALERT'}
                         </span>
                       </div>
-                      <div className="text-xs text-sn-violet-mid font-mono mt-0.5">
+                      <div
+                        className={`text-xs font-mono mt-0.5 ${
+                          isFeatured ? 'text-sn-dark-muted' : 'text-sn-accent-violet-mid'
+                        }`}
+                      >
                         Timestamp: {formatTimestamp(selectedTime)} • Horizon: Next 24 Hours
                       </div>
                     </div>
@@ -161,14 +190,24 @@ export default function Alerts() {
 
                   <div className="flex items-center gap-4">
                     <div className="text-right font-mono">
-                      <div className="sn-micro-cap text-sn-violet-mid">24h Failure Risk</div>
-                      <div className="font-display text-2xl font-bold text-sn-ink-deep">
+                      <div
+                        className={`sn-micro-cap ${
+                          isFeatured ? 'text-sn-dark-muted' : 'text-sn-accent-violet-mid'
+                        }`}
+                      >
+                        24h Failure Risk
+                      </div>
+                      <div
+                        className={`font-display text-2xl font-bold ${
+                          isFeatured ? 'text-sn-on-primary' : 'text-sn-ink-deep'
+                        }`}
+                      >
                         {formatRiskPercent(machine.risk_percent)}
                       </div>
                     </div>
                     <button
                       onClick={() => navigate(`/machines/${machine.machineID}`)}
-                      className={idx === 0 ? 'btn-sn-primary' : 'btn-sn-violet-token'}
+                      className={isFeatured ? 'btn-sn-inverted' : 'btn-sn-violet-token'}
                     >
                       <span>Diagnose</span>
                       <ExternalLink className="w-3.5 h-3.5" />
@@ -176,7 +215,7 @@ export default function Alerts() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
+                <div className="grid grid-cols-2 sn-sm:grid-cols-4 gap-3 font-mono text-xs">
                   {[
                     { key: 'comp1', label: 'Component 1', prob: machine.p_comp1 },
                     { key: 'comp2', label: 'Component 2', prob: machine.p_comp2 },
@@ -188,13 +227,21 @@ export default function Alerts() {
                       <div
                         key={c.key}
                         className={`p-3 rounded-sn-md border ${
-                          isPeak
+                          isFeatured
+                            ? isPeak
+                              ? 'bg-sn-accent-violet-deep border-sn-accent-violet text-sn-on-primary'
+                              : 'bg-sn-dark-faint border-sn-hairline-violet text-sn-on-primary'
+                            : isPeak
                             ? 'bg-sn-night border-sn-hairline-violet text-sn-on-primary'
                             : 'bg-sn-canvas-light border-sn-hairline-cloud text-sn-ink-deep'
                         }`}
                       >
                         <div className="flex items-center justify-between text-[11px]">
-                          <span className={isPeak ? 'text-sn-dark-muted' : 'text-sn-violet-mid'}>
+                          <span
+                            className={
+                              isFeatured || isPeak ? 'text-sn-dark-muted' : 'text-sn-accent-violet-mid'
+                            }
+                          >
                             {c.label}
                           </span>
                           {isPeak && (
@@ -211,13 +258,23 @@ export default function Alerts() {
                   })}
                 </div>
 
-                <div className="p-3.5 bg-sn-violet-soft border border-sn-accent-violet/40 rounded-sn-md flex items-start gap-2.5 text-xs">
-                  <Wrench className="w-4 h-4 text-sn-accent-violet-deep shrink-0 mt-0.5" />
+                <div
+                  className={`p-3.5 rounded-sn-md flex items-start gap-2.5 text-xs border ${
+                    isFeatured
+                      ? 'bg-sn-dark-faint border-sn-hairline-violet text-sn-on-primary'
+                      : 'bg-sn-accent-violet-soft border-sn-accent-violet/40 text-sn-ink-deep'
+                  }`}
+                >
+                  <Wrench
+                    className={`w-4 h-4 shrink-0 mt-0.5 ${
+                      isFeatured ? 'text-sn-accent-lime' : 'text-sn-accent-violet-deep'
+                    }`}
+                  />
                   <div>
-                    <span className="font-semibold text-sn-ink-deep">
+                    <span className="font-semibold">
                       Operator Advisory ({highestComp.label}):
                     </span>{' '}
-                    <span className="text-sn-ink-deep/80 font-mono">
+                    <span className={`font-mono ${isFeatured ? 'text-sn-dark-muted' : 'text-sn-ink-deep/80'}`}>
                       {getProtocol(highestComp.key)}
                     </span>
                   </div>

@@ -23,16 +23,16 @@ export default function Dashboard() {
   return (
     <div className="space-y-6">
       {/* Dark Canvas Starfield Hero Band (#24163b) */}
-      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 sn-md:p-10 relative text-sn-on-primary">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          <div className="lg:col-span-7 space-y-4">
+      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 sn-md:p-10 sn-desktop:p-12 relative text-sn-on-primary mb-2 sn-desktop:mb-6">
+        <div className="grid grid-cols-1 sn-laptop:grid-cols-12 gap-8 items-center">
+          <div className="sn-laptop:col-span-7 space-y-4">
             <div className="sn-eyebrow text-sn-dark-muted">
               PREDICTIVE MAINTENANCE • 24H HORIZON
             </div>
 
             <h2 className="sn-display-hero text-sn-on-primary">
               Fleet{' '}
-              <span className="chip-lime-keyword font-bold">Forecasting</span>
+              <span className="chip-lime-keyword">Forecasting</span>
             </h2>
 
             <p className="sn-body-lg text-sn-dark-muted max-w-2xl">
@@ -52,35 +52,38 @@ export default function Dashboard() {
               >
                 Simulated Replay
               </button>
-              <div className="pill-neutral-dark-sn border border-sn-hairline-violet font-mono">
+              <div className="pill-neutral-dark-sn pill-nav-sn border border-sn-hairline-violet font-mono">
                 <Clock className="w-3.5 h-3.5 text-sn-accent-violet" />
                 <span>{formatTimestamp(selectedTime)}</span>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
+          <div className="sn-laptop:col-span-5 space-y-4">
             <WindowChromeUiMock
               topMachine={topMachine}
               activeAlertCount={activeAlerts.length}
               totalCount={predictions.length || 100}
             />
+            <div className="flex justify-end sn-desktop:hidden">
+              <SentryMascotSticker />
+            </div>
           </div>
         </div>
 
-        {/* Floating Mascot Sticker overlapping section boundary into light canvas */}
-        <SentryMascotSticker className="absolute -bottom-8 right-6 z-10" />
+        {/* Floating Mascot Sticker overlapping section boundary into light canvas at desktop */}
+        <SentryMascotSticker className="hidden sn-desktop:block sn-desktop:absolute sn-desktop:-bottom-9 sn-desktop:right-8 z-10" />
       </section>
 
       {/* 4-Tier KPI Cards (one dark inverted featured tier) */}
       <KPICards />
 
       {/* Charts Row */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-1">
+      <div className="grid grid-cols-1 sn-laptop:grid-cols-3 gap-6">
+        <div className="sn-laptop:col-span-1">
           <RiskDistributionChart />
         </div>
-        <div className="lg:col-span-2">
+        <div className="sn-laptop:col-span-2">
           <MachineRiskChart />
         </div>
       </div>

@@ -38,6 +38,7 @@ export default {
           'ink-press': 'var(--sn-ink-press)',
           'dark-muted': 'var(--sn-on-dark-muted)',
           'dark-faint': 'var(--sn-on-dark-faint)',
+          'ring-focus': 'var(--sn-ring-focus)',
         },
       },
       fontFamily: {

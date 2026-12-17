@@ -77,14 +77,14 @@ export default function MachineMonitoring() {
   return (
     <div className="space-y-6">
       {/* Dark Starfield Hero Band (capped at display-large on sub-pages) */}
-      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 space-y-5 text-sn-on-primary">
+      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 sn-md:p-8 space-y-5 text-sn-on-primary">
         <div className="flex flex-col sn-md:flex-row sn-md:items-center justify-between gap-4">
           <div className="space-y-2">
             <div className="sn-eyebrow text-sn-dark-muted">
               100-UNIT ASSET INVENTORY
             </div>
             <h2 className="sn-display-large text-sn-on-primary">
-              Machine <span className="chip-lime-keyword font-bold">Telemetry</span>
+              Machine <span className="chip-lime-keyword">Telemetry</span>
             </h2>
             <p className="sn-body-lg text-sn-dark-muted">
               Calibrated 24-hour failure probabilities and per-component diagnostics across the fleet.
@@ -94,23 +94,25 @@ export default function MachineMonitoring() {
           <div className="bg-sn-dark-faint border border-sn-hairline-violet rounded-sn-xl p-1 flex items-center gap-1 self-start sn-md:self-auto">
             <button
               onClick={() => setViewMode('grid')}
-              className={`p-2 rounded-sn-md transition min-w-[40px] min-h-[40px] flex items-center justify-center ${
+              className={`p-2 rounded-sn-md transition min-w-[44px] min-h-[44px] sn-md:min-w-[40px] sn-md:min-h-[40px] flex items-center justify-center ${
                 viewMode === 'grid'
                   ? 'bg-sn-on-primary text-sn-ink-deep'
                   : 'text-sn-dark-muted hover:text-sn-on-primary'
               }`}
               title="Grid Card View"
+              aria-label="Grid Card View"
             >
               <LayoutGrid className="w-4 h-4" />
             </button>
             <button
               onClick={() => setViewMode('table')}
-              className={`p-2 rounded-sn-md transition min-w-[40px] min-h-[40px] flex items-center justify-center ${
+              className={`p-2 rounded-sn-md transition min-w-[44px] min-h-[44px] sn-md:min-w-[40px] sn-md:min-h-[40px] flex items-center justify-center ${
                 viewMode === 'table'
                   ? 'bg-sn-on-primary text-sn-ink-deep'
                   : 'text-sn-dark-muted hover:text-sn-on-primary'
               }`}
               title="Table View"
+              aria-label="Table View"
             >
               <List className="w-4 h-4" />
             </button>
@@ -120,7 +122,7 @@ export default function MachineMonitoring() {
         {/* Filter Controls */}
         <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-sn-hairline-violet text-xs">
           <div className="relative flex-1 min-w-[200px]">
-            <Search className="w-4 h-4 text-sn-violet-mid absolute left-3 top-3 pointer-events-none" />
+            <Search className="w-4 h-4 text-sn-accent-violet-mid absolute left-3 top-3 pointer-events-none" />
             <input
               type="text"
               value={search}
@@ -201,7 +203,7 @@ export default function MachineMonitoring() {
       {viewMode === 'grid' && (
         <div className="grid grid-cols-1 sn-sm:grid-cols-2 sn-laptop:grid-cols-3 sn-desktop:grid-cols-4 gap-4">
           {paginatedMachines.length === 0 ? (
-            <div className="col-span-full py-16 text-center text-sn-violet-mid font-mono text-sm card-pricing-sn">
+            <div className="col-span-full py-16 text-center text-sn-accent-violet-mid font-mono text-sm card-pricing-sn">
               No machines match the filter criteria.
             </div>
           ) : (
@@ -216,7 +218,7 @@ export default function MachineMonitoring() {
                   onClick={() => navigate(`/machines/${m.machineID}`)}
                   className={`${
                     isHigh
-                      ? 'bg-sn-violet-soft border-sn-accent-pink hover:bg-sn-hairline-cloud'
+                      ? 'bg-sn-accent-violet-soft border-sn-accent-violet hover:bg-sn-hairline-cloud'
                       : 'bg-sn-card-light border-sn-hairline-cloud hover:border-sn-accent-violet'
                   } border rounded-sn-xl p-5 flex flex-col justify-between transition cursor-pointer shadow-sn-2`}
                 >
@@ -236,7 +238,7 @@ export default function MachineMonitoring() {
                           <div className="text-sm font-semibold text-sn-ink-deep">
                             Machine {m.machineID}
                           </div>
-                          <div className="text-[11px] text-sn-violet-mid font-mono">
+                          <div className="text-[11px] text-sn-accent-violet-mid font-mono">
                             {m.model} • {m.age} yrs
                           </div>
                         </div>
@@ -336,7 +338,7 @@ export default function MachineMonitoring() {
                     key={m.machineID}
                     onClick={() => navigate(`/machines/${m.machineID}`)}
                     className={`cursor-pointer transition ${
-                      m.alert ? 'bg-sn-violet-soft hover:bg-sn-hairline-cloud' : 'hover:bg-sn-canvas-light'
+                      m.alert ? 'bg-sn-accent-violet-soft hover:bg-sn-hairline-cloud' : 'hover:bg-sn-canvas-light'
                     }`}
                   >
                     <td className="py-3 px-4 font-bold text-sn-ink-deep">Machine #{m.machineID}</td>
@@ -362,7 +364,7 @@ export default function MachineMonitoring() {
                           e.stopPropagation();
                           navigate(`/machines/${m.machineID}`);
                         }}
-                        className="btn-sn-primary py-1.5 px-3 min-h-[34px] text-[11px]"
+                        className="btn-sn-primary btn-sn-compact text-xs"
                       >
                         Details →
                       </button>
@@ -386,7 +388,8 @@ export default function MachineMonitoring() {
           <button
             onClick={() => setCurrentPage((p) => Math.max(p - 1, 1))}
             disabled={currentPage === 1}
-            className="p-2 rounded-sn-sm bg-sn-card-light border border-sn-hairline-cool text-sn-ink-deep hover:bg-sn-violet-soft disabled:opacity-40 disabled:cursor-not-allowed transition min-w-[36px] min-h-[36px] flex items-center justify-center"
+            className="p-2 rounded-sn-sm bg-sn-card-light border border-sn-hairline-cool text-sn-ink-deep hover:bg-sn-accent-violet-soft disabled:bg-sn-hairline-cloud disabled:text-sn-dark-muted disabled:cursor-not-allowed transition min-w-[44px] min-h-[44px] sn-md:min-w-[36px] sn-md:min-h-[36px] flex items-center justify-center"
+            aria-label="Previous page"
           >
             <ChevronLeft className="w-4 h-4" />
           </button>
@@ -398,7 +401,8 @@ export default function MachineMonitoring() {
           <button
             onClick={() => setCurrentPage((p) => Math.min(p + 1, totalPages))}
             disabled={currentPage === totalPages}
-            className="p-2 rounded-sn-sm bg-sn-card-light border border-sn-hairline-cool text-sn-ink-deep hover:bg-sn-violet-soft disabled:opacity-40 disabled:cursor-not-allowed transition min-w-[36px] min-h-[36px] flex items-center justify-center"
+            className="p-2 rounded-sn-sm bg-sn-card-light border border-sn-hairline-cool text-sn-ink-deep hover:bg-sn-accent-violet-soft disabled:bg-sn-hairline-cloud disabled:text-sn-dark-muted disabled:cursor-not-allowed transition min-w-[44px] min-h-[44px] sn-md:min-w-[36px] sn-md:min-h-[36px] flex items-center justify-center"
+            aria-label="Next page"
           >
             <ChevronRight className="w-4 h-4" />
           </button>

@@ -78,7 +78,7 @@ export default function KPICards() {
             <div className="flex items-center justify-between gap-2">
               <span
                 className={`sn-micro-cap ${
-                  c.featured ? 'text-sn-dark-muted' : 'text-sn-violet-mid'
+                  c.featured ? 'text-sn-dark-muted' : 'text-sn-accent-violet-mid'
                 }`}
               >
                 {c.title}
@@ -87,7 +87,7 @@ export default function KPICards() {
                 className={`p-2 rounded-sn-sm border ${
                   c.featured
                     ? 'bg-sn-dark-faint border-sn-hairline-violet text-sn-accent-pink'
-                    : 'bg-sn-violet-soft border-sn-hairline-cloud text-sn-ink-deep'
+                    : 'bg-sn-accent-violet-soft border-sn-hairline-cloud text-sn-ink-deep'
                 }`}
               >
                 <Icon className="w-4 h-4" />
@@ -96,7 +96,7 @@ export default function KPICards() {
 
             <div className="my-4 flex items-baseline justify-between gap-2">
               <span
-                className={`font-display text-4xl font-medium tracking-tight ${
+                className={`font-display text-4xl sn-desktop:text-[44px] leading-none font-medium tracking-tight ${
                   c.featured ? 'text-sn-on-primary' : 'text-sn-ink-deep'
                 }`}
               >

@@ -1,5 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
+import { LayoutDashboard, Cpu, Radio, Server } from 'lucide-react';
 import { SN_TOKENS } from '../../styles/tokens';
 
 /**
@@ -27,14 +28,14 @@ export function SentryLogoMark({ className = 'w-9 h-9' }) {
 /**
  * Sticker Mascot Layer:
  * Hand-drawn outlines + saturated accent-pink / accent-lime / accent-violet fills, tilted, NO container or shadow.
- * Scales 50-70% at tablet, hidden on small mobile (<640px).
+ * Scales 50-70% at mobile/tablet, hidden on small mobile (<576px).
  */
 export function SentryMascotSticker({ className = '' }) {
   const { inkDeep, onPrimary, accentLime, accentPink, accentViolet } = SN_TOKENS.colors;
 
   return (
     <div
-      className={`hidden sn-sm:block pointer-events-none select-none ${className}`}
+      className={`hidden sn-xs:block pointer-events-none select-none ${className}`}
       aria-hidden="true"
     >
       <svg
@@ -43,7 +44,7 @@ export function SentryMascotSticker({ className = '' }) {
         viewBox="0 0 120 120"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="w-16 h-16 sn-md:w-24 sn-md:h-24 -rotate-6"
+        className="w-16 h-16 sn-md:w-20 sn-md:h-20 sn-desktop:w-28 sn-desktop:h-28 -rotate-6"
       >
         <path
           d="M60 10C65 10 68 14 68 18V24C84 26 96 38 96 54V74C96 89 83 102 66 102H54C37 102 24 89 24 74V54C24 38 36 26 52 24V18C52 14 55 10 60 10Z"
@@ -78,7 +79,45 @@ export function SentryMascotSticker({ className = '' }) {
 }
 
 /**
- * Tilted Window-Chrome UI Mockup framing live fleet score output inside rounded-xxl (18px) borderless/hairline container
+ * Secondary Sticker Mascot (Illustrated Traffic-Beacon Alert Marker):
+ * Placed at section junctions, no container, no drop shadow, hidden on small mobile (<576px).
+ */
+export function SentryBeaconSticker({ className = '' }) {
+  const { inkDeep, onPrimary, accentLime, accentPink, accentVioletDeep } = SN_TOKENS.colors;
+
+  return (
+    <div
+      className={`hidden sn-xs:block pointer-events-none select-none ${className}`}
+      aria-hidden="true"
+    >
+      <svg
+        width="92"
+        height="92"
+        viewBox="0 0 100 100"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        className="w-14 h-14 sn-md:w-16 sn-md:h-16 sn-desktop:w-24 sn-desktop:h-24 rotate-6"
+      >
+        <path
+          d="M44 16H56L69 72H31L44 16Z"
+          fill={accentPink}
+          stroke={inkDeep}
+          strokeWidth="5"
+          strokeLinejoin="round"
+        />
+        <path d="M40 34H60L62.5 45H37.5L40 34Z" fill={onPrimary} stroke={inkDeep} strokeWidth="3" />
+        <path d="M35.5 54H64.5L67 64H33L35.5 54Z" fill={accentLime} stroke={inkDeep} strokeWidth="3" />
+        <rect x="20" y="72" width="60" height="12" rx="5" fill={accentVioletDeep} stroke={inkDeep} strokeWidth="4.5" />
+        <circle cx="46" cy="25" r="2.2" fill={inkDeep} />
+        <circle cx="54" cy="25" r="2.2" fill={inkDeep} />
+        <path d="M77 20L85 16M79 30L88 30M23 20L15 16" stroke={accentLime} strokeWidth="3.5" strokeLinecap="round" />
+      </svg>
+    </div>
+  );
+}
+
+/**
+ * Tilted Window-Chrome UI Mockup framing live fleet score output inside rounded-xxl (18px) container
  */
 export function WindowChromeUiMock({ topMachine, activeAlertCount, totalCount }) {
   return (
@@ -95,12 +134,12 @@ export function WindowChromeUiMock({ topMachine, activeAlertCount, totalCount })
       </div>
 
       <div className="mt-4 space-y-3">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <span className="sn-micro-cap text-sn-dark-muted">LIVE SCORE SNAPSHOT</span>
-          <span className="pill-alert-pink-sn">{activeAlertCount} ALERTS</span>
+          <span className="pill-alert-pink-sn pill-nav-sn">{activeAlertCount} ALERTS</span>
         </div>
 
-        <pre className="code-block-sn p-3 border-sn-hairline-violet bg-sn-ink-deep">
+        <pre className="code-block-sn">
 {`fleet_units   = ${totalCount}
 peak_unit     = ${topMachine ? `M#${topMachine.machineID} (${topMachine.risk_percent}%)` : 'M#--'}
 cutoff        = 33.3% (isotonic)`}
@@ -111,7 +150,7 @@ cutoff        = 33.3% (isotonic)`}
 }
 
 /**
- * Hand-drawn Electric Lime Squiggle Divider (~3px stroke above footer-light)
+ * Hand-drawn Electric Lime Squiggle Divider (~3px non-scaling stroke above footer-light)
  */
 export function SentrySquiggleDivider() {
   return (
@@ -128,6 +167,7 @@ export function SentrySquiggleDivider() {
           stroke={SN_TOKENS.colors.accentLime}
           strokeWidth="3.2"
           strokeLinecap="round"
+          vectorEffect="non-scaling-stroke"
         />
       </svg>
     </div>
@@ -138,6 +178,13 @@ export function SentrySquiggleDivider() {
  * Light-Canvas Footer topped by the Electric Lime Squiggle Divider (footer-light: 32px 24px padding)
  */
 export function SentryFooter() {
+  const quickIcons = [
+    { to: '/', label: 'Dashboard Overview', Icon: LayoutDashboard },
+    { to: '/machines', label: 'Machine Registry', Icon: Cpu },
+    { to: '/simulation', label: 'Live Replay', Icon: Radio },
+    { to: '/system-status', label: 'Pipeline Status', Icon: Server },
+  ];
+
   return (
     <footer className="bg-sn-canvas-light text-sn-ink-deep mt-12">
       <SentrySquiggleDivider />
@@ -157,7 +204,7 @@ export function SentryFooter() {
 
           <div>
             <div className="sn-micro-cap text-sn-ink-deep/70 mb-3">Monitoring Views</div>
-            <ul className="space-y-2 sn-body-md">
+            <ul className="space-y-2 sn-caption">
               <li><Link to="/" className="link-on-light-sn">Dashboard Overview</Link></li>
               <li><Link to="/machines" className="link-on-light-sn">Machine Registry</Link></li>
               <li><Link to="/alerts" className="link-on-light-sn">Active Alerts</Link></li>
@@ -166,7 +213,7 @@ export function SentryFooter() {
 
           <div>
             <div className="sn-micro-cap text-sn-ink-deep/70 mb-3">Diagnostics & Stream</div>
-            <ul className="space-y-2 sn-body-md">
+            <ul className="space-y-2 sn-caption">
               <li><Link to="/analytics" className="link-on-light-sn">Fleet Analytics</Link></li>
               <li><Link to="/simulation" className="link-on-light-sn">Live Replay</Link></li>
               <li><Link to="/system-status" className="link-on-light-sn">Pipeline Status</Link></li>
@@ -183,11 +230,26 @@ export function SentryFooter() {
           </div>
         </div>
 
-        <div className="pt-6 flex flex-col sn-sm:flex-row items-center justify-between gap-3 sn-caption text-sn-ink-deep/75">
+        <div className="pt-6 flex flex-col sn-sm:flex-row items-center justify-between gap-4 sn-caption text-sn-ink-deep/75">
           <span>AI-Based Predictive Maintenance System • Developer Reliability Console</span>
-          <span className="font-mono text-xs text-sn-violet-mid">
-            100 Fleet Units • Isotonic Calibration
-          </span>
+          <div className="flex items-center gap-3">
+            <span className="font-mono text-xs text-sn-accent-violet-mid">
+              100 Fleet Units • Isotonic Calibration
+            </span>
+            <div className="flex items-center gap-1.5">
+              {quickIcons.map(({ to, label, Icon }) => (
+                <Link
+                  key={to}
+                  to={to}
+                  title={label}
+                  aria-label={label}
+                  className="w-8 h-8 rounded-sn-xs border border-sn-hairline-cloud bg-sn-card-light text-sn-ink-deep flex items-center justify-center hover:bg-sn-accent-violet-soft transition-colors"
+                >
+                  <Icon className="w-4 h-4" />
+                </Link>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </footer>

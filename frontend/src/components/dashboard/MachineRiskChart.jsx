@@ -71,7 +71,7 @@ export default function MachineRiskChart() {
   };
 
   return (
-    <div className="card-pricing-sn p-6 flex flex-col justify-between h-full">
+    <div className="card-pricing-sn flex flex-col justify-between h-full">
       <div className="flex items-center justify-between pb-3 border-b border-sn-hairline-cloud gap-3">
         <div className="flex items-center gap-2">
           <BarChart3 className="w-4 h-4 text-sn-accent-violet" />
@@ -82,7 +82,7 @@ export default function MachineRiskChart() {
         <select
           value={viewCount}
           onChange={(e) => setViewCount(Number(e.target.value))}
-          className="select-sn-violet py-1.5 px-3 min-h-[36px] text-xs font-mono"
+          className="select-sn-violet py-1.5 px-3 min-h-[44px] sn-md:min-h-[36px] text-xs font-mono"
           aria-label="Number of machines to display"
         >
           <option value={10}>Top 10</option>
@@ -148,7 +148,7 @@ export default function MachineRiskChart() {
         </ResponsiveContainer>
       </div>
 
-      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-sn-hairline-cloud text-xs text-sn-violet-mid font-mono">
+      <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-sn-hairline-cloud text-xs text-sn-accent-violet-mid font-mono">
         <span>Click any bar for machine diagnostics</span>
         <div className="flex items-center gap-4 text-sn-ink-deep">
           <span className="flex items-center gap-1.5">

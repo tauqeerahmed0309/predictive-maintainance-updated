@@ -73,13 +73,13 @@ export default function SystemStatus() {
 
   return (
     <div className="space-y-6">
-      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 flex flex-col sn-md:flex-row sn-md:items-center justify-between gap-4 text-sn-on-primary">
+      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 sn-md:p-8 flex flex-col sn-md:flex-row sn-md:items-center justify-between gap-4 text-sn-on-primary">
         <div className="space-y-2">
           <div className="sn-eyebrow text-sn-dark-muted">
             MICROSERVICE & MODEL DIAGNOSTICS
           </div>
           <h2 className="sn-display-large text-sn-on-primary">
-            Pipeline <span className="chip-lime-keyword font-bold">Status</span>
+            Pipeline <span className="chip-lime-keyword">Status</span>
           </h2>
           <p className="sn-body-lg text-sn-dark-muted max-w-2xl">
             Verification of FastAPI scoring service, LightGBM ensemble artifacts, pre-indexed telemetry stores, and isotonic calibration.
@@ -101,7 +101,7 @@ export default function SystemStatus() {
 
       <div className="grid grid-cols-1 sn-laptop:grid-cols-2 sn-desktop:grid-cols-4 gap-4">
         <div className="card-pricing-sn p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between sn-micro-cap text-sn-violet-mid">
+          <div className="flex items-center justify-between sn-micro-cap text-sn-accent-violet-mid">
             <span>FastAPI Server</span>
             {apiStatus === 'online' ? (
               <CheckCircle2 className="w-4 h-4 text-sn-accent-violet" />
@@ -110,10 +110,10 @@ export default function SystemStatus() {
             )}
           </div>
           <div className="my-2">
-            <div className="font-display text-2xl font-bold capitalize text-sn-ink-deep">
+            <div className="sn-heading-md capitalize text-sn-ink-deep">
               {apiStatus}
             </div>
-            <div className="text-xs text-sn-violet-mid font-mono mt-0.5 truncate">
+            <div className="text-xs text-sn-accent-violet-mid font-mono mt-0.5 truncate">
               {API_BASE_URL || 'Relative / Unconfigured'}
             </div>
           </div>
@@ -123,15 +123,15 @@ export default function SystemStatus() {
         </div>
 
         <div className="card-pricing-sn p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between sn-micro-cap text-sn-violet-mid">
+          <div className="flex items-center justify-between sn-micro-cap text-sn-accent-violet-mid">
             <span>Model Ensemble</span>
             <CheckCircle2 className="w-4 h-4 text-sn-accent-violet" />
           </div>
           <div className="my-2">
-            <div className="font-display text-2xl font-bold text-sn-ink-deep">
+            <div className="sn-heading-md text-sn-ink-deep">
               {healthData?.models_loaded ? '5 Models' : 'Checking'}
             </div>
-            <div className="text-xs text-sn-violet-mid font-mono mt-0.5">
+            <div className="text-xs text-sn-accent-violet-mid font-mono mt-0.5">
               LightGBM GBDT + Isotonic
             </div>
           </div>
@@ -141,15 +141,15 @@ export default function SystemStatus() {
         </div>
 
         <div className="card-pricing-sn p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between sn-micro-cap text-sn-violet-mid">
+          <div className="flex items-center justify-between sn-micro-cap text-sn-accent-violet-mid">
             <span>Feature Store</span>
             <CheckCircle2 className="w-4 h-4 text-sn-accent-violet" />
           </div>
           <div className="my-2">
-            <div className="font-display text-2xl font-bold text-sn-ink-deep">
+            <div className="sn-heading-md text-sn-ink-deep">
               Indexed Cache
             </div>
-            <div className="text-xs text-sn-violet-mid font-mono mt-0.5">
+            <div className="text-xs text-sn-accent-violet-mid font-mono mt-0.5">
               100 Units • 6 Windows
             </div>
           </div>
@@ -166,7 +166,7 @@ export default function SystemStatus() {
             <ShieldCheck className="w-4 h-4 text-sn-accent-pink" />
           </div>
           <div className="my-2">
-            <div className="font-display text-2xl font-bold text-sn-on-primary">
+            <div className="sn-heading-md text-sn-on-primary">
               33.3% Calibrated
             </div>
             <div className="text-xs text-sn-dark-muted font-mono mt-0.5">
@@ -179,16 +179,16 @@ export default function SystemStatus() {
         </div>
       </div>
 
-      <div className="card-pricing-sn p-6 space-y-4">
+      <div className="card-pricing-sn space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sn-hairline-cloud">
           <div className="flex items-center gap-2">
             <Cpu className="w-4 h-4 text-sn-accent-violet" />
             <h3 className="sn-heading-sm text-sn-ink-deep">Machine Learning Model Artifacts</h3>
           </div>
-          <span className="text-xs font-mono text-sn-violet-mid">models/</span>
+          <span className="text-xs font-mono text-sn-accent-violet-mid">models/</span>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs font-mono">
+        <div className="grid grid-cols-1 sn-sm:grid-cols-2 sn-laptop:grid-cols-3 gap-3 text-xs font-mono">
           {[
             { name: 'Overall Failure Model', file: 'lgbm_y_any.txt', type: 'LightGBM Binary Classifier', status: 'Loaded' },
             { name: 'Component 1 Sub-Model', file: 'lgbm_y_comp1.txt', type: 'LightGBM Binary Classifier', status: 'Loaded' },
@@ -205,19 +205,19 @@ export default function SystemStatus() {
                 </span>
               </div>
               <div className="text-sm text-sn-accent-violet-deep font-mono truncate">{m.file}</div>
-              <div className="text-[11px] text-sn-violet-mid mt-1">{m.type}</div>
+              <div className="text-[11px] text-sn-accent-violet-mid mt-1">{m.type}</div>
             </div>
           ))}
         </div>
       </div>
 
-      <section className="card-pricing-sn p-6 space-y-4">
+      <section className="card-pricing-sn space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sn-hairline-cloud">
           <div className="flex items-center gap-2">
             <Activity className="w-4 h-4 text-sn-accent-violet" />
             <h3 className="sn-heading-sm text-sn-ink-deep">API Endpoint Integration Benchmark</h3>
           </div>
-          <span className="text-xs font-mono text-sn-violet-mid">
+          <span className="text-xs font-mono text-sn-accent-violet-mid">
             Host: {API_BASE_URL || 'Relative Origin'}
           </span>
         </div>
@@ -236,7 +236,7 @@ export default function SystemStatus() {
             <tbody className="divide-y divide-sn-hairline-cloud bg-sn-card-light">
               {endpointResults.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-6 text-center text-sn-violet-mid">
+                  <td colSpan={5} className="py-6 text-center text-sn-accent-violet-mid">
                     Running diagnostic pings...
                   </td>
                 </tr>

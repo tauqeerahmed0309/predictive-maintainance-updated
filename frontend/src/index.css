@@ -44,6 +44,15 @@
     -moz-osx-font-smoothing: grayscale;
     min-height: 100vh;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible,
+  [tabindex]:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px var(--sn-ring-focus);
+  }
 }
 
 @layer components {
@@ -163,6 +172,7 @@
     border-radius: 4px;
     padding: 0 12px;
     display: inline-block;
+    font-weight: inherit;
     line-height: 1.05;
   }
 
@@ -185,7 +195,7 @@
     transition: background-color 150ms ease, color 150ms ease;
   }
 
-  .btn-sn-primary:active {
+  .btn-sn-primary:active:not(:disabled) {
     background-color: var(--sn-surface-press-stronger);
     color: var(--sn-ink-press);
   }
@@ -215,10 +225,17 @@
     transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
   }
 
-  .btn-sn-inverted:active {
+  .btn-sn-inverted:active:not(:disabled) {
     background-color: var(--sn-surface-press-light);
     color: var(--sn-ink-press);
     box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.18);
+  }
+
+  .btn-sn-inverted:disabled {
+    background-color: var(--sn-hairline-cloud);
+    color: var(--sn-on-dark-muted);
+    box-shadow: none;
+    cursor: not-allowed;
   }
 
   .btn-sn-ghost-dark {
@@ -236,6 +253,18 @@
     align-items: center;
     justify-content: center;
     gap: 8px;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .btn-sn-ghost-dark:active:not(:disabled) {
+    background-color: var(--sn-surface-press-light);
+    color: var(--sn-ink-press);
+  }
+
+  .btn-sn-ghost-dark:disabled {
+    background-color: var(--sn-hairline-cloud);
+    color: var(--sn-on-dark-muted);
+    cursor: not-allowed;
   }
 
   .btn-sn-violet-token {
@@ -249,11 +278,65 @@
     text-transform: uppercase;
     border-radius: 12px;
     padding: 8px 16px;
-    min-height: 36px;
+    min-height: 44px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  @media (min-width: 768px) {
+    .btn-sn-violet-token {
+      min-height: 36px;
+    }
+  }
+
+  .btn-sn-violet-token:active:not(:disabled) {
+    background-color: var(--sn-surface-press-stronger);
+    color: var(--sn-ink-press);
+  }
+
+  .btn-sn-secondary-light {
+    background-color: var(--sn-surface-canvas-light);
+    color: var(--sn-ink-deep);
+    border: 1px solid var(--sn-hairline-cool);
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.29;
+    letter-spacing: 0.2px;
+    text-transform: uppercase;
+    border-radius: 8px;
+    padding: 10px 16px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  .btn-sn-secondary-light:active:not(:disabled) {
+    background-color: var(--sn-surface-press-stronger);
+    color: var(--sn-ink-press);
+  }
+
+  .btn-sn-secondary-light:disabled {
+    background-color: var(--sn-hairline-cloud);
+    color: var(--sn-on-dark-muted);
+    cursor: not-allowed;
+  }
+
+  .btn-sn-compact {
+    min-height: 44px;
+    padding: 8px 12px;
+  }
+
+  @media (min-width: 768px) {
+    .btn-sn-compact {
+      min-height: 34px;
+      padding: 6px 12px;
+    }
   }
 
   /* Text Input & Select Violet */
@@ -340,7 +423,13 @@
     color: var(--sn-on-primary);
     border: 1px solid var(--sn-hairline-violet);
     border-radius: 18px;
-    padding: 32px;
+    padding: 24px;
+  }
+
+  @media (min-width: 1152px) {
+    .card-feature-dark-sn {
+      padding: 32px;
+    }
   }
 
   .card-spotlight-violet-sn {
@@ -348,7 +437,19 @@
     color: var(--sn-on-primary);
     border: 1px solid var(--sn-accent-violet);
     border-radius: 18px;
-    padding: 32px;
+    padding: 24px;
+  }
+
+  @media (min-width: 1152px) {
+    .card-spotlight-violet-sn {
+      padding: 32px;
+    }
+  }
+
+  .pill-nav-sn {
+    min-height: 32px;
+    min-width: 32px;
+    padding: 6px 10px;
   }
 
   .pill-neutral-dark-sn {
@@ -412,12 +513,16 @@
 
   .link-on-dark-sn {
     color: var(--sn-on-primary);
+    font-weight: 500;
+    border-radius: 4px;
     text-decoration: underline;
     text-underline-offset: 4px;
   }
 
   .link-on-light-sn {
     color: var(--sn-ink-deep);
+    font-weight: 500;
+    border-radius: 4px;
     text-decoration: underline;
     text-underline-offset: 4px;
   }

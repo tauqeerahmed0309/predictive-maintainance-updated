@@ -9,6 +9,7 @@ import {
   PieChart,
   Pie,
   Cell,
+  ReferenceLine,
 } from 'recharts';
 import {
   PieChart as PieIcon,
@@ -25,6 +26,7 @@ import {
   formatTimestamp,
 } from '../utils/riskUtils';
 import { SN_TOKENS } from '../styles/tokens';
+import { SentryBeaconSticker } from '../components/sentry/SentryElements';
 
 export default function Analytics() {
   const { predictionsData, selectedTime } = useTimestamp();
@@ -109,27 +111,30 @@ export default function Analytics() {
 
   return (
     <div className="space-y-6">
-      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 space-y-2 text-sn-on-primary">
-        <div className="sn-eyebrow text-sn-dark-muted">
-          EMPIRICAL FLEET INTELLIGENCE
+      <section className="sentry-starfield border border-sn-hairline-violet rounded-sn-xxl p-6 sn-md:p-8 flex flex-col sn-md:flex-row sn-md:items-center justify-between gap-4 text-sn-on-primary relative">
+        <div className="space-y-2">
+          <div className="sn-eyebrow text-sn-dark-muted">
+            EMPIRICAL FLEET INTELLIGENCE
+          </div>
+          <h2 className="sn-display-large text-sn-on-primary">
+            Predictive <span className="chip-lime-keyword">Analytics</span>
+          </h2>
+          <p className="sn-body-lg text-sn-dark-muted max-w-2xl">
+            Statistical evaluation across 100 industrial units derived from actual LightGBM scoring at{' '}
+            <span className="text-sn-on-primary font-mono text-sm">{formatTimestamp(selectedTime)}</span>.
+          </p>
         </div>
-        <h2 className="sn-display-large text-sn-on-primary">
-          Predictive <span className="chip-lime-keyword font-bold">Analytics</span>
-        </h2>
-        <p className="sn-body-lg text-sn-dark-muted max-w-2xl">
-          Statistical evaluation across 100 industrial units derived from actual LightGBM scoring at{' '}
-          <span className="text-sn-on-primary font-mono text-sm">{formatTimestamp(selectedTime)}</span>.
-        </p>
+        <SentryBeaconSticker className="self-end sn-desktop:self-auto sn-desktop:absolute sn-desktop:-bottom-7 sn-desktop:right-8 z-10" />
       </section>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="card-pricing-sn p-6 flex flex-col justify-between">
+      <div className="grid grid-cols-1 sn-laptop:grid-cols-3 gap-6">
+        <div className="card-pricing-sn flex flex-col justify-between">
           <div className="flex items-center justify-between pb-3 border-b border-sn-hairline-cloud mb-3">
             <div className="flex items-center gap-2">
               <PieIcon className="w-4 h-4 text-sn-accent-violet" />
               <h3 className="sn-heading-sm text-sn-ink-deep">Risk Stratification</h3>
             </div>
-            <span className="text-xs font-mono text-sn-violet-mid">{totalMachines} Units</span>
+            <span className="text-xs font-mono text-sn-accent-violet-mid">{totalMachines} Units</span>
           </div>
 
           <div className="h-60 relative">
@@ -167,7 +172,7 @@ export default function Analytics() {
             </ResponsiveContainer>
             <div className="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
               <span className="font-display text-2xl font-bold text-sn-ink-deep">{totalMachines}</span>
-              <span className="sn-micro-cap text-sn-violet-mid">Fleet Units</span>
+              <span className="sn-micro-cap text-sn-accent-violet-mid">Fleet Units</span>
             </div>
           </div>
 
@@ -184,7 +189,7 @@ export default function Analytics() {
           </div>
         </div>
 
-        <div className="lg:col-span-2 card-pricing-sn p-6 flex flex-col justify-between">
+        <div className="sn-laptop:col-span-2 card-pricing-sn flex flex-col justify-between">
           <div className="flex items-center justify-between pb-3 border-b border-sn-hairline-cloud mb-3 gap-3">
             <div className="flex items-center gap-2">
               <Activity className="w-4 h-4 text-sn-accent-violet" />
@@ -193,7 +198,7 @@ export default function Analytics() {
             <select
               value={topCount}
               onChange={(e) => setTopCount(Number(e.target.value))}
-              className="select-sn-violet py-1.5 px-3 min-h-[36px] text-xs font-mono"
+              className="select-sn-violet py-1.5 px-3 min-h-[44px] sn-md:min-h-[36px] text-xs font-mono"
             >
               <option value={15}>Top 15</option>
               <option value={20}>Top 20</option>
@@ -227,6 +232,17 @@ export default function Analytics() {
                     return null;
                   }}
                 />
+                <ReferenceLine
+                  y={33.33}
+                  stroke={CHART_COLORS.thresholdLine}
+                  strokeDasharray="3 3"
+                  label={{
+                    value: 'Alert (33.3%)',
+                    fill: CHART_COLORS.thresholdLine,
+                    fontSize: 10,
+                    position: 'insideTopRight',
+                  }}
+                />
                 <Bar dataKey="risk" radius={[4, 4, 0, 0]}>
                   {machineRiskRanking.map((entry, index) => (
                     <Cell
@@ -245,21 +261,30 @@ export default function Analytics() {
             </ResponsiveContainer>
           </div>
 
-          <div className="pt-3 border-t border-sn-hairline-cloud text-xs font-mono text-sn-violet-mid flex flex-wrap items-center justify-between gap-2">
+          <div className="pt-3 border-t border-sn-hairline-cloud text-xs font-mono text-sn-accent-violet-mid flex flex-wrap items-center justify-between gap-2">
             <span>Machine identifier axis (M#1 – M#100)</span>
             <span>Threshold line: 33.3% alert cut-off</span>
           </div>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        <div className="card-pricing-sn p-6 space-y-4">
-          <div className="flex items-center justify-between pb-3 border-b border-sn-hairline-cloud">
+      <div className="grid grid-cols-1 sn-laptop:grid-cols-2 gap-6">
+        <div className="card-pricing-sn space-y-4">
+          <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sn-hairline-cloud">
             <div className="flex items-center gap-2">
               <Layers className="w-4 h-4 text-sn-accent-violet" />
               <h3 className="sn-heading-sm text-sn-ink-deep">Component Vulnerability Distribution</h3>
             </div>
-            <span className="sn-micro-cap text-sn-violet-mid">Mean vs Peak</span>
+            <div className="flex items-center gap-3 text-[11px] font-mono text-sn-ink-deep">
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-sn-accent-pink" />
+                <span>Peak</span>
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="w-2.5 h-2.5 rounded-full bg-sn-accent-violet" />
+                <span>Mean</span>
+              </span>
+            </div>
           </div>
 
           <div className="h-60">
@@ -295,10 +320,10 @@ export default function Analytics() {
             </ResponsiveContainer>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-sn-hairline-cloud text-center font-mono text-xs">
+          <div className="grid grid-cols-2 sn-sm:grid-cols-4 gap-2 pt-2 border-t border-sn-hairline-cloud text-center font-mono text-xs">
             {componentFleetComparison.map((c) => (
               <div key={c.key} className="p-2.5 rounded-sn-md bg-sn-canvas-light border border-sn-hairline-cloud">
-                <div className="sn-micro-cap text-sn-violet-mid truncate">{c.component}</div>
+                <div className="sn-micro-cap text-sn-accent-violet-mid truncate">{c.component}</div>
                 <div className="text-sm font-bold text-sn-ink-deep mt-0.5">{c.avgRiskPercent}%</div>
                 <div className="text-[10px] text-sn-ink-deep/60">mean</div>
               </div>
@@ -306,13 +331,13 @@ export default function Analytics() {
           </div>
         </div>
 
-        <div className="card-pricing-sn p-6 space-y-4">
+        <div className="card-pricing-sn space-y-4">
           <div className="flex items-center justify-between pb-3 border-b border-sn-hairline-cloud">
             <div className="flex items-center gap-2">
               <Cpu className="w-4 h-4 text-sn-accent-violet" />
               <h3 className="sn-heading-sm text-sn-ink-deep">Hardware Model Risk Profile</h3>
             </div>
-            <span className="sn-micro-cap text-sn-violet-mid">4 Hardware Series</span>
+            <span className="sn-micro-cap text-sn-accent-violet-mid">4 Hardware Series</span>
           </div>
 
           <div className="h-60">
@@ -347,10 +372,10 @@ export default function Analytics() {
             </ResponsiveContainer>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-2 border-t border-sn-hairline-cloud text-center font-mono text-xs">
+          <div className="grid grid-cols-2 sn-sm:grid-cols-4 gap-2 pt-2 border-t border-sn-hairline-cloud text-center font-mono text-xs">
             {modelRiskProfile.map((m) => (
               <div key={m.model} className="p-2.5 rounded-sn-md bg-sn-canvas-light border border-sn-hairline-cloud">
-                <div className="sn-micro-cap text-sn-violet-mid uppercase">{m.model}</div>
+                <div className="sn-micro-cap text-sn-accent-violet-mid uppercase">{m.model}</div>
                 <div className="text-sm font-bold text-sn-ink-deep mt-0.5">{m.count} units</div>
                 <div className="text-[10px] text-sn-ink-deep/60">{m.avgRisk}% avg</div>
               </div>
