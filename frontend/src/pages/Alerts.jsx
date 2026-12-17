@@ -80,7 +80,7 @@ export default function Alerts() {
         <div className="flex items-center gap-4 self-start sn-md:self-auto">
           <div className="pill-neutral-dark-sn pill-nav-sn border border-sn-hairline-violet font-mono">
             <Clock className="w-4 h-4 text-sn-accent-violet" />
-            <span>{formatTimestamp(selectedTime)}</span>
+            <span>{selectedTime ? formatTimestamp(selectedTime) : 'Loading window...'}</span>
           </div>
           <SentryBeaconSticker className="sn-desktop:absolute sn-desktop:-bottom-7 sn-desktop:right-8 z-10" />
         </div>
@@ -110,12 +110,28 @@ export default function Alerts() {
             <option value="comp3">Component 3</option>
             <option value="comp4">Component 4</option>
           </select>
+
+          {(search.trim() !== '' || componentFilter !== 'All') && (
+            <button
+              onClick={() => {
+                setSearch('');
+                setComponentFilter('All');
+              }}
+              className="btn-sn-secondary-light btn-sn-compact text-xs"
+            >
+              Clear Filters
+            </button>
+          )}
         </div>
 
         <div className="flex items-center gap-2 font-mono text-xs">
-          <span className="text-sn-ink-deep/75">Total Flagged:</span>
+          <span className="text-sn-ink-deep/75">
+            {filteredAlerts.length !== activeAlerts.length ? 'Matching:' : 'Total Flagged:'}
+          </span>
           <span className={activeAlerts.length > 0 ? 'pill-alert-pink-sn pill-nav-sn font-bold' : 'pill-soft-lavender-sn pill-nav-sn font-bold'}>
-            {activeAlerts.length} Units
+            {filteredAlerts.length !== activeAlerts.length
+              ? `${filteredAlerts.length} / ${activeAlerts.length} Units`
+              : `${activeAlerts.length} Units`}
           </span>
         </div>
       </div>
@@ -125,11 +141,26 @@ export default function Alerts() {
           <div className="card-pricing-sn bg-sn-accent-violet-soft border-sn-accent-violet p-12 text-center space-y-3">
             <CheckCircle2 className="w-12 h-12 text-sn-accent-violet mx-auto" />
             <h3 className="sn-heading-sm text-sn-ink-deep">
-              No Operational Alerts Detected
+              {activeAlerts.length > 0 ? 'No Matching Alerts Found' : 'No Operational Alerts Detected'}
             </h3>
             <p className="text-xs text-sn-ink-deep/80 max-w-md mx-auto font-mono">
-              All monitored machines operate safely below the {threshold}% failure probability threshold for this timestamp.
+              {activeAlerts.length > 0
+                ? `${activeAlerts.length} active alert(s) exist for this timestamp, but none match the current search or component filter.`
+                : `All monitored machines operate safely below the ${threshold}% failure probability threshold for this timestamp.`}
             </p>
+            {activeAlerts.length > 0 && (
+              <div className="pt-2">
+                <button
+                  onClick={() => {
+                    setSearch('');
+                    setComponentFilter('All');
+                  }}
+                  className="btn-sn-primary"
+                >
+                  Reset Alert Filters
+                </button>
+              </div>
+            )}
           </div>
         ) : (
           filteredAlerts.map((machine, idx) => {
