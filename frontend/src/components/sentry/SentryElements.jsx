@@ -142,7 +142,8 @@ export function WindowChromeUiMock({ topMachine, activeAlertCount, totalCount })
         <pre className="code-block-sn">
 {`fleet_units   = ${totalCount}
 peak_unit     = ${topMachine ? `M#${topMachine.machineID} (${topMachine.risk_percent}%)` : 'M#--'}
-cutoff        = 33.3% (isotonic)`}
+cutoff        = 33.3% (isotonic)
+fleet_status  = ${activeAlertCount > 0 ? `ALERT (${activeAlertCount} flagged)` : 'NOMINAL'}`}
         </pre>
       </div>
     </div>
@@ -243,7 +244,7 @@ export function SentryFooter() {
                   to={to}
                   title={label}
                   aria-label={label}
-                  className="w-8 h-8 rounded-sn-xs border border-sn-hairline-cloud bg-sn-card-light text-sn-ink-deep flex items-center justify-center hover:bg-sn-accent-violet-soft transition-colors"
+                  className="min-w-[44px] min-h-[44px] sn-md:min-w-[36px] sn-md:min-h-[36px] rounded-sn-xs border border-sn-hairline-cloud bg-sn-card-light text-sn-ink-deep flex items-center justify-center hover:bg-sn-accent-violet-soft transition-colors"
                 >
                   <Icon className="w-4 h-4" />
                 </Link>

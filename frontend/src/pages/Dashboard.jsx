@@ -54,7 +54,7 @@ export default function Dashboard() {
               </button>
               <div className="pill-neutral-dark-sn pill-nav-sn border border-sn-hairline-violet font-mono">
                 <Clock className="w-3.5 h-3.5 text-sn-accent-violet" />
-                <span>{formatTimestamp(selectedTime)}</span>
+                <span>{selectedTime ? formatTimestamp(selectedTime) : 'Loading window...'}</span>
               </div>
             </div>
           </div>
